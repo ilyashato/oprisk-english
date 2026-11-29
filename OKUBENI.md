@@ -23,6 +23,12 @@ Klasör yapısı:
 Not: Netlify'ın sürükle-bırak (Netlify Drop) yüklemesi edge function çalıştırmaz;
 şifre koruması için GitHub veya CLI ile yükle.
 
+## Kullanıcılar
+- Yönetici: SITE_USER / SITE_PASS
+- Personel: SITE_USERS = "kullanici:sifre:Ad,kullanici2:sifre2:Ad2"
+  Kişi eklemek/çıkarmak/şifre değiştirmek için bu değeri düzenle ve yeniden deploy et.
+- Her kullanıcının ilerlemesi ayrı saklanır.
+
 ## Kullanım
 - Şifreyi değiştirmek: SITE_PASS'ı değiştir ve yeniden deploy et; açık tüm oturumlar kapanır.
 - Çıkış: Ayarlar ve yedek → "Çıkış yap" (ya da siteadresi/logout).

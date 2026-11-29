@@ -738,7 +738,8 @@ const tipHTML=w=>`<div class="tip"><b>Akılda kalıcı tüyo</b><p>${esc(w.tip)}
 const spk=(t,c)=>`<button class="say ${c||""}" data-act="say" data-t="${esc(t)}" aria-label="Dinle">${ICON.spk}</button>`;
 
 /* ===================== STATE ===================== */
-const KEY="oprisk-en-v1";
+const ME=(()=>{try{const m=document.cookie.match(/(?:^|;\s*)oprisk_user=([^;]+)/);return m?JSON.parse(decodeURIComponent(m[1])):null}catch(e){return null}})();
+const KEY="oprisk-en-v1"+(ME&&ME.id?":"+ME.id:"");
 let S;
 const fresh=()=>({v:2,xp:0,days:{},done:{},srs:{},seen:{},goal:30,daily:5,level:"orta",setup:false,drafts:{},read:{},wd:{}});
 S=fresh();
@@ -992,7 +993,7 @@ function vToday(){
   const nl=nextLesson(),due=dueList().length,wod=W[dayNo()%W.length];
   const cur=nl?nl[0]:U.length-1,wu=dayNo()%(cur+1);
   const date=new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
-  return `<header class="band"><div class="wrap"><p class="kick">${esc(date)}</p><h1>İyi çalışmalar, İlyas</h1><div id="hero">${heroHTML()}</div></div></header>
+  return `<header class="band"><div class="wrap"><p class="kick">${esc(date)}</p><h1>İyi çalışmalar${ME&&ME.name?", "+esc(ME.name):""}</h1><div id="hero">${heroHTML()}</div></div></header>
   <main class="wrap">
   ${S.setup?"":`<div class="card" id="setup"><p class="kick">Başlamadan önce</p><h3>Temponu ve seviyeni sen seç</h3><p class="mute">İstediğin zaman Ayarlar’dan değiştirebilirsin.</p>${prefsHTML()}<button class="btn terra wide" data-act="setupdone">Kaydet ve başla</button></div>`}
   <h2 class="sec">Bugünün planı</h2>

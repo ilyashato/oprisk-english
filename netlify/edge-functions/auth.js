@@ -1,20 +1,9 @@
 // OpRisk English — kullanıcı adı/şifre koruması (Netlify Edge Function)
 // Kullanıcı adı ve şifre Netlify ortam değişkenlerinden okunur: SITE_USER, SITE_PASS
-const enc = new TextEncoder();
+import { users, token, same, sessionUser } from "../lib/users.js";
 const COOKIE = "oprisk_auth";
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 gün oturum
-
-async function token(user, pass) {
-  const d = await crypto.subtle.digest("SHA-256", enc.encode(`oprisk-english|${user}|${pass}`));
-  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-function same(a, b) {
-  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
-  let r = 0;
-  for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return r === 0;
-}
+const ck = (k, v, age, http) => `${k}=${v}; Path=/; Max-Age=${age}; ${http ? "HttpOnly; " : ""}Secure; SameSite=Lax`;
 
 function page(error, status) {
   const html = `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
@@ -53,31 +42,35 @@ ${error ? '<p class="err" role="alert">Kullanıcı adı veya şifre hatalı.</p>
 }
 
 export default async (request, context) => {
-  const USER = Netlify.env.get("SITE_USER");
-  const PASS = Netlify.env.get("SITE_PASS");
-  if (!USER || !PASS) {
+  const all = users();
+  if (!all.size) {
     return new Response("Kurulum eksik: Netlify'da SITE_USER ve SITE_PASS ortam değişkenlerini tanımlayın.", {
       status: 500, headers: { "content-type": "text/plain; charset=utf-8" },
     });
   }
   const url = new URL(request.url);
-  const good = await token(USER, PASS);
 
   if (url.pathname === "/logout") {
-    return new Response(null, { status: 302, headers: { Location: "/", "Set-Cookie": `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
+    const h = new Headers({ Location: "/" });
+    h.append("Set-Cookie", ck(COOKIE, "", 0, true));
+    h.append("Set-Cookie", ck("oprisk_user", "", 0, false));
+    return new Response(null, { status: 302, headers: h });
   }
 
   if (url.pathname === "/login" && request.method === "POST") {
     let user = "", pass = "";
-    try { const f = await request.formData(); user = String(f.get("user") || "").trim(); pass = String(f.get("pass") || ""); } catch (e) {}
-    if (same(user, USER) && same(pass, PASS)) {
-      return new Response(null, { status: 303, headers: { Location: "/", "Set-Cookie": `${COOKIE}=${good}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax` } });
+    try { const f = await request.formData(); user = String(f.get("user") || "").trim().toLowerCase(); pass = String(f.get("pass") || ""); } catch (e) {}
+    const u = all.get(user);
+    if (u && same(pass, u.pass)) {
+      const h = new Headers({ Location: "/" });
+      h.append("Set-Cookie", ck(COOKIE, `${user}.${await token(user, u.pass)}`, MAX_AGE, true));
+      h.append("Set-Cookie", ck("oprisk_user", encodeURIComponent(JSON.stringify({ id: user, name: u.name })), MAX_AGE, false));
+      return new Response(null, { status: 303, headers: h });
     }
     await new Promise((r) => setTimeout(r, 900)); // deneme yanılmayı yavaşlatır
     return page(true, 401);
   }
 
-  const m = (request.headers.get("cookie") || "").match(new RegExp(`(?:^|;\\s*)${COOKIE}=([a-f0-9]{64})`));
-  if (m && same(m[1], good)) return context.next();
+  if (await sessionUser(request)) return context.next();
   return page(false, 401);
 };

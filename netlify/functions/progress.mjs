@@ -1,25 +1,15 @@
-// OpRisk English — ilerleme kaydı (Netlify Blobs). Yalnızca giriş yapmış oturum erişebilir.
+// OpRisk English — kişi bazlı ilerleme kaydı (Netlify Blobs). Yalnızca giriş yapmış oturum erişebilir.
 import { getStore } from "@netlify/blobs";
-
-const enc = new TextEncoder();
-const env = (k) => (globalThis.Netlify?.env?.get(k)) ?? process.env[k];
-
-async function token(user, pass) {
-  const d = await crypto.subtle.digest("SHA-256", enc.encode(`oprisk-english|${user}|${pass}`));
-  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
+import { sessionUser, sha } from "../lib/users.js";
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
 export default async (req) => {
-  const USER = env("SITE_USER"), PASS = env("SITE_PASS");
-  if (!USER || !PASS) return json({ error: "setup" }, 500);
-  const m = (req.headers.get("cookie") || "").match(/(?:^|;\s*)oprisk_auth=([a-f0-9]{64})/);
-  if (!m || m[1] !== (await token(USER, PASS))) return json({ error: "unauthorized" }, 401);
-
+  const me = await sessionUser(req);
+  if (!me) return json({ error: "unauthorized" }, 401);
   const store = getStore({ name: "oprisk-progress", consistency: "strong" });
-  const key = "user-" + (await token(USER, "progress")).slice(0, 16);
+  const key = "user-" + (await sha(`oprisk-english|${me.id}|progress`)).slice(0, 16);
 
   if (req.method === "GET") {
     const data = await store.get(key, { type: "json" });
