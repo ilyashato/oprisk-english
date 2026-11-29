@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OpRisk English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, professional coach — a senior colleague, not a game show
+   IDEA: a risk officer's pocket ledger: daily entries, units like chapters
+   PICTURE: the daily goal ring + streak band, the lesson trail itself
+   COLOUR and TYPE: deep teal dominant, warm paper, terracotta accent; Fraunces + Source Sans 3
+   LAYOUT: one phone-width column, bottom tab bar, full-screen lesson overlay */
+:root{color-scheme:light dark;
+--bg:light-dark(#F3EDE2,#121C1B);--card:light-dark(#FFFBF4,#1B2827);--ink:light-dark(#1E2928,#ECE5D8);
+--mute:light-dark(#5D6765,#A3AEAB);--line:light-dark(#E0D5C3,#2C3A39);
+--teal:light-dark(#1E5B58,#6DB6AF);--tealband:light-dark(#1E5B58,#16302E);--onteal:#F6F0E5;
+--terra:light-dark(#B4532F,#E3906B);--terrasoft:light-dark(#F5DDD0,#3A2620);
+--ok:light-dark(#2B7A4B,#74CE98);--okbg:light-dark(#E1F1E6,#163224);
+--bad:light-dark(#AE3A2A,#F2907F);--badbg:light-dark(#F8E2DC,#3A1D19);
+--lock:light-dark(#D9D0C1,#2E3C3B)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.kick{font-size:14px;font-weight:700;color:var(--terra);margin:0 0 6px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.band{background:var(--tealband);color:var(--onteal);padding:calc(22px + env(safe-area-inset-top)) 0 26px}
+.band .kick{color:#F2B496}
+.band h1{font-size:clamp(30px,7vw,44px);margin:2px 0 18px}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.ring{position:relative;width:118px;height:118px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:600 28px/1 Fraunces,serif}
+.ring b small{display:block;font:600 13px "Source Sans 3",sans-serif;opacity:.8;margin-top:4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font:600 26px/1.1 Fraunces,serif}
+.stat span{font-size:14px;opacity:.85}
+.week{display:flex;gap:6px;margin-top:18px}
+.week div{flex:1;text-align:center;font-size:13px;opacity:.9}
+.week i{display:block;width:26px;height:26px;margin:4px auto 0;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
+.week i.half{background:linear-gradient(to top,#E3906B 50%,transparent 50%);border-color:#E3906B}
+.week i.full{background:#E3906B;border-color:#E3906B}
+.sec{margin:26px 0 10px;font-size:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.card h3{font-size:21px;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.btn{min-height:48px;padding:0 20px;border-radius:14px;border:0;background:var(--teal);color:#fff;font-weight:700;box-shadow:0 3px 0 color-mix(in srgb,var(--teal) 60%,#000)}
+:root .btn{color:light-dark(#fff,#0F1B1A)}
+.btn.terra{background:var(--terra);box-shadow:0 3px 0 color-mix(in srgb,var(--terra) 60%,#000)}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{background:var(--lock);color:var(--mute);box-shadow:none;cursor:default}
+.btn.wide{width:100%}
+.say{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:inline-grid;place-items:center;vertical-align:middle;flex:none;color:var(--teal)}
+.say.sm{width:34px;height:34px}
+.say svg{width:20px;height:20px}
+.wod h2{font-size:30px}
+.tr{font-weight:700;color:var(--teal);margin:6px 0}
+.def{margin:6px 0}
+.ex{font-style:italic;color:var(--mute);margin:6px 0}
+.term{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.term h2{font-size:clamp(28px,7vw,40px)}
+/* path */
+.unit{margin:22px 0 8px}
+.uhead{background:var(--tealband);color:var(--onteal);border-radius:18px;padding:16px 18px}
+.uhead .kick{color:#F2B496}
+.uhead h2{font-size:24px}
+.uhead p{margin:4px 0 0;opacity:.85;font-size:15px}
+.meter{height:8px;border-radius:8px;background:rgba(255,255,255,.18);margin-top:12px;overflow:hidden}
+.meter i{display:block;height:100%;background:#E3906B;border-radius:8px}
+.trail{display:flex;flex-direction:column;gap:14px;padding:20px 0 6px}
+.node{display:flex;align-items:center;gap:14px;background:none;border:0;padding:0;text-align:left;width:max-content;max-width:100%}
+.node .dot{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--teal) 55%,#000);flex:none;font:600 22px Fraunces,serif}
+.node .dot svg{width:28px;height:28px}
+.node.cur .dot{background:var(--terra);box-shadow:0 5px 0 color-mix(in srgb,var(--terra) 55%,#000),0 0 0 6px var(--terrasoft)}
+.node.lock .dot{background:var(--lock);color:var(--mute);box-shadow:0 5px 0 color-mix(in srgb,var(--lock) 70%,#000)}
+.node b{display:block;font-size:17px}
+.node span{font-size:14px;color:var(--mute)}
+.p1{margin-left:14%}.p2{margin-left:28%}.p3{margin-left:14%}
+@media (prefers-reduced-motion:no-preference){.node.cur .dot{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{transform:translateY(-3px)}}}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;max-width:130px;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mute);padding:6px 0;min-height:54px;border-radius:12px}
+nav button svg{width:23px;height:23px}
+@media(max-width:400px){nav button{font-size:11px}}
+nav button.on{color:var(--terra);background:var(--terrasoft)}
+/* overlay */
+#ov{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column}
+#ov[hidden]{display:none}
+.ovh{display:flex;align-items:center;gap:14px;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;max-width:760px;width:100%;margin:0 auto}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--mute);display:grid;place-items:center;flex:none}
+.x svg{width:24px;height:24px}
+.prog{flex:1;height:14px;background:var(--lock);border-radius:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);border-radius:10px;transition:width .3s}
+#qb{flex:1;overflow:auto;padding:10px 18px 24px;max-width:760px;width:100%;margin:0 auto}
+#qf{border-top:1px solid var(--line);padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:var(--bg)}
+#qf>div{max-width:760px;margin:0 auto}
+#qf.ok{background:var(--okbg);border-color:transparent}
+#qf.bad{background:var(--badbg);border-color:transparent}
+.fb{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.fb strong{font-size:20px;font-family:Fraunces,serif}
+.ok .fb strong{color:var(--ok)}.bad .fb strong{color:var(--bad)}
+.fb p{margin:2px 0 0}
+.fb .btn{flex:none}
+.ok .btn{background:var(--ok)}.bad .btn{background:var(--bad)}
+.qsub{font-size:clamp(21px,5vw,26px);font-family:Fraunces,serif;line-height:1.3;margin:6px 0 18px}
+.hint{color:var(--mute);margin-top:-8px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);box-shadow:0 3px 0 var(--line)}
+.opt .n{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute);flex:none}
+.opt.sel{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.match>div{display:grid;gap:10px;align-content:start}
+.opt.m{justify-content:center;text-align:center;font-size:15px;padding:10px 8px}
+.opt.done{opacity:.35;pointer-events:none;border-color:var(--ok)}
+.big-say{display:flex;align-items:center;gap:12px;margin:8px 0 22px;padding:14px 20px;border-radius:16px;border:0;background:var(--teal);color:#fff;font-weight:700;min-height:56px}
+:root .big-say{color:light-dark(#fff,#0F1B1A)}
+.big-say svg{width:28px;height:28px}
+input[type=text],input[type=search],textarea{width:100%;font:inherit;font-size:17px;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{resize:vertical;min-height:140px;line-height:1.5}
+.built{min-height:64px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 12px;margin-bottom:18px;align-items:flex-start}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);box-shadow:0 3px 0 var(--line);font-size:17px}
+.chip.used{visibility:hidden}
+.ph{color:var(--mute);font-size:15px;padding-top:10px}
+.article h2{font-size:clamp(26px,6vw,34px);margin:4px 0 14px}
+.article p{margin:0 0 14px;font-size:18px;line-height:1.65}
+.para{display:flex;gap:8px;align-items:flex-start}
+.para p{flex:1}
+.gl{background:none;border:0;padding:0;font:inherit;color:inherit;border-bottom:2px dotted var(--terra);cursor:pointer}
+.gram li{margin:8px 0}
+.gram ul{padding-left:0;list-style:none}
+.gram li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.done-s{text-align:center;padding-top:30px}
+.done-s svg{width:120px;height:120px}
+.done-s h2{font-size:34px;margin:10px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.tile{border:2px solid var(--line);border-radius:14px;padding:12px 6px;background:var(--card)}
+.tile b{display:block;font:600 26px Fraunces,serif;color:var(--teal)}
+.tile span{font-size:13px;color:var(--mute)}
+.flash{text-align:center;padding-top:20px}
+.flash h2{font-size:clamp(30px,8vw,44px)}
+.back{border-top:2px dashed var(--line);margin-top:22px;padding-top:16px}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grades .btn{padding:0 8px}
+.wbox .kws{display:flex;flex-wrap:wrap;gap:6px}
+.kw{font-size:14px;padding:3px 10px;border-radius:20px;border:1.5px solid var(--line);color:var(--mute)}
+.kw.hit{border-color:var(--ok);color:var(--ok);background:var(--okbg)}
+.wres{margin-top:10px;font-weight:600}
+.model{margin-top:12px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--teal) 9%,var(--card));border:1px solid var(--line);font-size:16px}
+.bars div{margin:10px 0}
+.bars span{display:flex;justify-content:space-between;font-size:15px}
+.bars i{display:block;height:10px;border-radius:8px;background:var(--lock);overflow:hidden;margin-top:4px}
+.bars i b{display:block;height:100%;background:var(--teal)}
+.lib{display:grid;gap:12px}
+.libc{text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.libc h3{font-size:20px;margin:2px 0 6px}
+.libc p{margin:0;color:var(--mute);font-size:15px}
+.tick{color:var(--ok);font-weight:700;font-size:14px}
+.wl{list-style:none;padding:0;margin:12px 0}
+.wl li{border-bottom:1px solid var(--line)}
+.wl .h{display:flex;align-items:center;gap:10px;padding:10px 0}
+.wl .h button.t{flex:1;text-align:left;background:none;border:0;padding:6px 0;min-height:44px}
+.wl .h b{display:block}
+.wl .h span{color:var(--mute);font-size:15px}
+.wl .d{padding:0 0 14px}
+.tag{font-size:12px;font-weight:700;color:var(--terra);white-space:nowrap}
+#pop{position:fixed;inset:0;z-index:20;background:rgba(10,20,20,.45);display:flex;align-items:flex-end;justify-content:center}
+#pop[hidden]{display:none}
+#pop .sheet{background:var(--card);width:100%;max-width:760px;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:30;font-weight:600;max-width:90vw;text-align:center}
+#toast[hidden]{display:none}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:6px 0 16px}
+.segb{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;min-height:56px}
+.segb b{display:block;font:600 19px/1.2 Fraunces,Georgia,serif}
+.segb span{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:2px}
+.segb.on{border-color:var(--terra);background:var(--terrasoft)}
+.pron{margin:2px 0 4px;font-size:15px;color:var(--teal);font-weight:600;letter-spacing:.02em}
+.extr{margin:-2px 0 8px;font-size:15px;color:var(--mute)}
+.extr::before{content:"TR · ";font-weight:700;color:var(--terra)}
+.tip{border:1.5px dashed var(--terra);border-radius:14px;padding:10px 14px;margin:14px 0;background:color-mix(in srgb,var(--terra) 7%,var(--card))}
+.tip b{color:var(--terra);font-size:14px}
+.tip p{margin:4px 0 0}
+.ws{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;max-width:460px;margin:10px auto 0}
+.ws button{aspect-ratio:1;border:1px solid var(--line);border-radius:7px;background:var(--card);font:700 clamp(14px,3.8vw,19px)/1 "Source Sans 3",sans-serif;padding:0;color:var(--ink)}
+.ws button.s{background:var(--terra);border-color:var(--terra);color:#fff}
+.ws button.f{background:color-mix(in srgb,var(--teal) 22%,var(--card));color:var(--teal);border-color:var(--teal)}
+.clues{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.clue{font-size:14px;padding:4px 10px;border-radius:20px;border:1.5px solid var(--line)}
+.clue.f{text-decoration:line-through;color:var(--ok);border-color:var(--ok)}
+.slots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:22px 0}
+.slot{width:34px;height:46px;border:0;border-bottom:3px solid var(--line);background:none;display:grid;place-items:center;font:700 22px "Source Sans 3",sans-serif;padding:0;color:var(--ink)}
+.slot:disabled{cursor:default;opacity:1}
+.slots.ok .slot{border-color:var(--ok);color:var(--ok)}
+.slot.gap{width:14px;border:0}
+.tiles2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tl{width:46px;height:50px;border-radius:10px;border:2px solid var(--line);background:var(--card);box-shadow:0 3px 0 var(--line);font:700 21px "Source Sans 3",sans-serif;padding:0}
+.tl:disabled{visibility:hidden}
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(min-width:520px){.mem{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mc{min-height:88px;border-radius:14px;border:2px solid var(--tealband);background:var(--tealband);color:var(--onteal);font-size:15px;font-weight:600;padding:8px;display:grid;place-items:center;text-align:center;line-height:1.25}
+.mc i{width:26px;height:26px;border-radius:50%;border:2px dashed #E3906B}
+.mc.o{background:var(--card);color:var(--ink);border-color:var(--terra)}
+.mc.m{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.heat{display:flex;gap:5px;margin:14px 0}
+.heat i{flex:1;height:16px;border-radius:5px;background:var(--lock)}
+.hw{font:600 clamp(22px,6.5vw,32px)/1.3 Fraunces,Georgia,serif;text-align:center;margin:18px 0;overflow-wrap:anywhere}
+.keys{display:flex;flex-direction:column;gap:6px;align-items:center}
+.keys div{display:flex;gap:4px;justify-content:center;width:100%}
+.key{flex:0 1 42px;height:48px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:16px;padding:0}
+.key.h{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.key.x{background:var(--badbg);color:var(--bad)}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.timer{font:600 46px/1 Fraunces,Georgia,serif;text-align:center;color:var(--terra);margin:4px 0 12px}
+.gcard{display:flex;gap:14px;align-items:center}
+.gic{flex:none;width:56px;height:56px}.gic svg{width:100%;height:100%}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.goalrow button{min-width:64px}
+.goalrow .on{background:var(--terra)}
+@media(max-width:420px){.hero{grid-template-columns:1fr}.ring{margin:0 auto}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav"></nav>
+<div id="ov" hidden role="dialog" aria-modal="true">
+  <div class="ovh"><button class="x" data-act="close" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="prog"><i id="bar"></i></div></div>
+  <div id="qb"></div>
+  <div id="qf"><div></div></div>
+</div>
+<div id="pop" hidden data-act="popx"><div class="sheet" id="sheet"></div></div>
+<div id="toast" hidden role="status"></div>
+<script>
+{
+/* ===================== CONTENT ===================== */
+const U=[
+{t:"Operational Risk Basics",tr:"Operasyonel riskin temelleri",
+v:[
+["operational risk","operasyonel risk","The risk of loss resulting from inadequate or failed internal processes, people and systems, or from external events.","Operational risk is present in every product, process and system of the bank."],
+["loss event","kayıp olayı","An incident that causes a financial loss or another negative impact for the bank.","Every loss event above the threshold must be recorded within five working days."],
+["near miss","ramak kala olay","An event that could have caused a loss but was stopped in time.","The near miss revealed a weakness in the payment approval process."],
+["root cause","kök neden","The fundamental reason why an event happened.","We need to identify the root cause, not just fix the symptom."],
+["control","kontrol","A measure designed to prevent, detect or reduce a risk.","The four-eyes principle is a key preventive control."],
+["risk appetite","risk iştahı","The amount and type of risk the bank is willing to accept to achieve its objectives.","This level of loss is within our risk appetite."],
+["inherent risk","doğal risk","The level of risk before any controls are applied.","Inherent risk in cash operations is high."],
+["residual risk","artık risk","The level of risk that remains after controls are applied.","After the new control, residual risk was rated as medium."],
+["mitigate","azaltmak (riski)","To reduce the likelihood or impact of a risk.","Automating the reconciliation will mitigate the risk of manual errors."],
+["exposure","maruz kalınan risk","The extent to which the bank is open to a potential loss.","Our exposure to third-party failures has increased."]],
+a:{t:"Operational risk is a process design question",p:[
+"The Basel Committee defines operational risk as the risk of loss resulting from inadequate or failed internal processes, people and systems, or from external events. The definition includes legal risk but excludes strategic and reputational risk.",
+"Unlike credit or market risk, operational risk is not taken on deliberately in exchange for a return. It is a by-product of doing business: every payment, every account opening and every system change carries some exposure.",
+"Many banks still treat operational risk as a list of losses to be recorded. A more useful approach is to ask why each loss event happened. In most cases, the root cause is not a careless employee but a process that makes errors easy: too many manual steps, unclear ownership, or controls that rely on memory.",
+"This is why risk managers distinguish between inherent risk and residual risk. Good controls reduce residual risk; good process design reduces inherent risk in the first place. When a process is redesigned to remove a manual hand-off, the bank does not only mitigate risk — it also becomes faster and serves customers better.",
+"Near misses deserve the same attention as actual losses. A near miss is a free lesson: it shows where the control environment is weak before any money is lost."],
+q:[["According to the Basel definition, which risk is excluded?",["Legal risk","Reputational risk","Systems risk","People risk"],1],
+["Why is operational risk different from credit risk?",["It is taken deliberately for a return","It is a by-product of doing business","It only affects IT","It cannot be measured"],1],
+["What reduces inherent risk in the first place?",["More audits","Good process design","Higher capital","Larger provisions"],1],
+["Why are near misses valuable?",["They must be sent to the regulator","They show weaknesses before money is lost","They increase capital","They are rare"],1]]},
+ph:[["The root cause was a process design issue, not human error.","Kök neden insan hatası değil, süreç tasarımı sorunuydu."],
+["No financial loss occurred, but this was a near miss.","Finansal kayıp oluşmadı ama bu bir ramak kala olaydı."],
+["Residual risk remains above our risk appetite.","Artık risk, risk iştahımızın üzerinde kalmaya devam ediyor."],
+["We need to strengthen the control environment.","Kontrol ortamını güçlendirmemiz gerekiyor."],
+["Automating this step will mitigate the risk.","Bu adımı otomatikleştirmek riski azaltacak."]],
+g:{t:"Passive voice — olay raporlarının dili",n:"Olay raporlarında kişiyi değil süreci öne çıkarırız. Yapı: be + fiilin 3. hali. Türkçedeki “-ıldı / -ildi” ekinin karşılığıdır.",ex:["The error was detected during the daily reconciliation.","The payment was stopped before release.","The incident has been escalated to senior management."]},
+w:{task:"Yöneticine kısa bir e-posta yaz: EFT onay sürecinde bir ramak kala olay yaşandı, kayıp yok. Kök nedeni ve önerdiğin kontrolü açıkla.",kw:["near miss","root cause","process","control","mitigate"],
+model:"Dear Ahmet,\n\nYesterday we identified a near miss in the EFT approval process: the same payment instruction was entered twice, but it was stopped before release, so no loss occurred. The root cause is a process design issue — the system does not check for duplicate instructions. To mitigate the risk, we propose an automated duplicate control. I will share a detailed action plan by Friday.\n\nBest regards,\nİlyas"}},
+
+{t:"Basel and Regulation",tr:"Basel ve düzenleme",
+v:[
+["capital requirement","sermaye yükümlülüğü","The minimum amount of capital a bank must hold against its risks.","The new rules changed the capital requirement for operational risk."],
+["Standardised Approach","Standart Yaklaşım","The single Basel III method for calculating operational risk capital, which replaced the earlier approaches.","Under the Standardised Approach, internal models are no longer used for operational risk capital."],
+["Business Indicator","İş Göstergesi","A financial-statement-based measure of the size of a bank's business.","The Business Indicator is calculated as a three-year average."],
+["Internal Loss Multiplier","İçsel Kayıp Çarpanı","A scaling factor that adjusts capital according to the bank's own historical losses.","A heavy loss history pushes the Internal Loss Multiplier above one."],
+["regulator","düzenleyici otorite","A public authority that supervises banks; in Türkiye, the BRSA (BDDK).","The regulator requested a detailed report on the incident."],
+["compliance","uyum","Acting in line with laws, regulations and internal policies.","Compliance with the new regulation is mandatory from next year."],
+["Pillar 2","İkinci Yapısal Blok","The supervisory review process, including the bank's own capital assessment (ICAAP).","Under Pillar 2, we assess risks that are not fully covered by Pillar 1."],
+["disclosure","kamuya açıklama","Publishing information about risks and capital for market participants.","Pillar 3 disclosure must include operational risk capital figures."],
+["event type","olay türü","One of the seven Basel categories used to classify operational loss events.","Each loss is mapped to a Basel event type."],
+["threshold","eşik","A minimum value above which something must be recorded or reported.","Losses above the threshold are included in the calculation."]],
+a:{t:"From Basel II to the new Standardised Approach",p:[
+"Under Basel II, banks could choose between three methods for operational risk capital: the Basic Indicator Approach, the Standardised Approach and the Advanced Measurement Approaches (AMA), which allowed banks to use internal models.",
+"The AMA was flexible, but it produced very different results for similar banks. In 2017 the Basel Committee finalised Basel III — often called “Basel IV” in the industry — and replaced all three methods with a single, new Standardised Approach.",
+"The new approach has two building blocks. The Business Indicator Component reflects the size of the bank, using the Business Indicator, a three-year average based mainly on income-statement items. The Internal Loss Multiplier reflects the bank's own loss history, based on ten years of high-quality loss data. Capital is the Business Indicator Component multiplied by the Internal Loss Multiplier.",
+"National supervisors have some discretion. For example, they may set the multiplier equal to one, so that past losses do not change capital. Even so, the quality of loss data matters: supervisors expect complete, accurate data above a defined threshold, mapped to the seven Basel event types.",
+"For a risk manager, the message is clear. Loss data is no longer just a reporting obligation; under the new framework, it can directly influence the capital requirement."],
+q:[["How many methods did Basel II offer for operational risk capital?",["One","Two","Three","Seven"],2],
+["What does the Internal Loss Multiplier reflect?",["The size of the bank","The bank's own loss history","Market volatility","Credit ratings"],1],
+["How is capital calculated under the new approach?",["BIC plus ILM","BIC multiplied by ILM","BI divided by ILM","ILM only"],1],
+["What can a national supervisor do?",["Set the multiplier to zero","Set the multiplier equal to one","Allow internal models again","Remove event types"],1]]},
+ph:[["The new rules take effect next year.","Yeni kurallar gelecek yıl yürürlüğe giriyor."],
+["Loss data now directly affects our capital requirement.","Kayıp verisi artık sermaye yükümlülüğümüzü doğrudan etkiliyor."],
+["We must report this to the regulator.","Bunu düzenleyici otoriteye raporlamalıyız."],
+["Each loss is mapped to a Basel event type.","Her kayıp bir Basel olay türüyle eşleştirilir."],
+["We are fully compliant with the regulation.","Düzenlemeye tamamen uyumluyuz."]],
+g:{t:"Modal verbs — zorunluluk ve izin",n:"must ve be required to zorunluluk, should tavsiye, may izin veya ihtimal bildirir. Düzenleyici metinlerde “shall” da zorunluluk anlamı taşır.",ex:["Banks must hold capital against operational risk.","Losses above the threshold are required to be reported.","Supervisors may set the multiplier equal to one."]},
+w:{task:"Yeni katılan bir ekip arkadaşına, Basel IV kapsamında kayıp verisi kalitesinin neden önemli olduğunu 3-4 cümleyle İngilizce anlat.",kw:["Business Indicator","Internal Loss Multiplier","loss data","capital requirement","threshold"],
+model:"Under the new Standardised Approach, our operational risk capital is based on two elements. The Business Indicator measures the size of the bank, while the Internal Loss Multiplier reflects our own loss history over ten years. This means that loss data can directly affect our capital requirement. If we record losses above the threshold incompletely or inaccurately, both our capital figure and our credibility with the regulator are at risk."}},
+
+{t:"Risk and Control Self-Assessment",tr:"RCSA: risk ve kontrol öz değerlendirmesi",
+v:[
+["risk and control self-assessment (RCSA)","risk ve kontrol öz değerlendirmesi","A structured review in which business units assess their own risks and controls.","The branch network completes its risk and control self-assessment (RCSA) once a year."],
+["likelihood","olasılık","How probable it is that a risk event will happen.","We rated the likelihood as low because the event has not occurred in five years."],
+["impact","etki","The size of the consequence if a risk event happens.","The financial impact could exceed one million lira."],
+["heat map","ısı haritası","A chart that plots risks by likelihood and impact using colours.","The heat map shows three risks in the red zone."],
+["control design","kontrol tasarımı","Whether a control, as written, is capable of addressing the risk.","The control design is adequate, but the control is not performed consistently."],
+["control effectiveness","kontrol etkinliği","Whether a control actually works in practice over time.","Testing confirmed control effectiveness for the last two quarters."],
+["risk owner","risk sahibi","The person accountable for managing a specific risk.","Each risk owner must approve the final assessment."],
+["action plan","aksiyon planı","A set of agreed steps, owners and dates to fix a weakness.","The action plan has a target date of 31 March."],
+["process map","süreç haritası","A diagram showing the steps, roles and hand-offs in a process.","The process map revealed four manual hand-offs."],
+["workshop","çalıştay","A facilitated meeting where participants assess risks together.","We held a workshop with the operations and IT teams."]],
+a:{t:"Making RCSA useful, not bureaucratic",p:[
+"A risk and control self-assessment asks the first line to identify its key risks, assess their likelihood and impact, and evaluate the controls in place. Done well, it gives management a forward-looking view of where things could go wrong.",
+"Done badly, it becomes a yearly form-filling exercise. Business units copy last year's ratings, every control is marked “effective”, and the heat map looks reassuringly green — until a loss occurs.",
+"Three practices make the difference. First, start from the process map, not from a generic risk list: risks live in hand-offs, manual steps and system interfaces. Second, separate control design from control effectiveness. A well-designed control that is performed only half the time does not reduce risk. Third, challenge ratings with data. If a unit rates a risk as low likelihood, but loss data and KRIs show repeated incidents, the rating should be revisited.",
+"Finally, every significant gap should end in an action plan with a named risk owner and a realistic deadline. A workshop that produces no actions has probably not looked hard enough."],
+q:[["Who mainly performs the RCSA?",["Internal audit","The first line","The regulator","External auditors"],1],
+["What is a sign of a weak RCSA?",["Many action plans","Copied ratings and a green heat map","Workshops with IT","Detailed process maps"],1],
+["According to the text, where do risks often “live”?",["In hand-offs and manual steps","In the annual report","Only in IT systems","In board minutes"],0],
+["What should happen when loss data contradicts a low rating?",["Ignore the data","Revisit the rating","Delete the KRI","Close the action plan"],1]]},
+ph:[["How would you rate the likelihood of this risk?","Bu riskin olasılığını nasıl derecelendirirsiniz?"],
+["The control is well designed but not operating effectively.","Kontrol iyi tasarlanmış ancak etkin çalışmıyor."],
+["Who is the owner of this risk?","Bu riskin sahibi kim?"],
+["Let's agree on an action plan and a deadline.","Bir aksiyon planı ve son tarih üzerinde anlaşalım."],
+["The loss data does not support a low rating.","Kayıp verisi düşük bir derecelendirmeyi desteklemiyor."]],
+g:{t:"Hedging — temkinli değerlendirme dili",n:"Değerlendirmelerde kesin konuşmak yerine temkinli ifadeler kullanılır: appears to, is likely to, we consider … to be. Bu dil hem profesyonel hem de savunulabilirdir.",ex:["The control appears to be adequately designed.","This risk is likely to increase after the migration.","We consider the residual risk to be medium."]},
+w:{task:"Bir RCSA çalıştayının özetini yaz: iki ana riski olasılık ve etki ile değerlendir, bir aksiyon planı belirt.",kw:["likelihood","impact","control effectiveness","action plan","risk owner"],
+model:"In today's workshop, the payments team identified two key risks. First, manual entry of urgent transfers: the likelihood is high and the impact is medium, because the four-eyes check is not always performed. Second, delays in sanctions screening: the likelihood is low, but the impact would be high. Testing showed weak control effectiveness for the first risk, so we agreed an action plan to automate urgent transfers. The risk owner is the Head of Payments, with a target date of 31 March."}},
+
+{t:"Key Risk Indicators",tr:"Anahtar risk göstergeleri (KRI)",
+v:[
+["key risk indicator (KRI)","anahtar risk göstergesi","A metric that signals changes in the level of a risk.","The number of failed payments is a key risk indicator (KRI) for operations."],
+["amber threshold","sarı (uyarı) eşiği","The warning level at which a KRI needs closer attention.","Staff turnover has crossed the amber threshold."],
+["breach","aşım","The situation in which a KRI exceeds its defined limit.","A red breach must be reported to the committee within two days."],
+["leading indicator","öncü gösterge","A metric that warns of a risk before a loss occurs.","System capacity usage is a useful leading indicator."],
+["lagging indicator","gecikmeli gösterge","A metric that reflects events that have already happened.","The number of customer complaints is a lagging indicator."],
+["trend","eğilim","The general direction in which a value is moving over time.","The trend has been rising for three consecutive months."],
+["early warning","erken uyarı","A signal that allows action before a problem becomes serious.","The KRI gave us an early warning of the backlog."],
+["dashboard","gösterge paneli","A visual summary of key metrics on a single page or screen.","The dashboard is updated every Monday morning."],
+["escalate","üst kademeye iletmek","To pass an issue to a higher level of management for a decision.","We will escalate the issue to the Chief Risk Officer."],
+["backlog","birikmiş iş","A volume of work that has accumulated and not yet been processed.","The reconciliation backlog doubled after the system migration."]],
+a:{t:"KRIs that actually warn you",p:[
+"A key risk indicator is useful only if it changes before the loss does. Many KRI catalogues are full of lagging indicators: the number of losses, the number of complaints, audit findings. They tell you what has already gone wrong.",
+"Leading indicators look upstream. Examples include the reconciliation backlog, the share of manual payments, overdue access reviews, system capacity usage and staff turnover in critical teams. When these move, losses tend to follow weeks or months later.",
+"Each KRI needs thresholds. An amber threshold triggers closer monitoring and a conversation with the risk owner; a red threshold means a breach that must be escalated, usually with an action plan. Thresholds should be linked to risk appetite, not chosen because they keep the dashboard green.",
+"Finally, read the trend, not just the latest value. A KRI that stays green but rises for six months in a row is an early warning. Good reporting therefore shows the direction of travel and a short comment from the owner explaining what is driving it."],
+q:[["What is the problem with many KRI catalogues?",["Too many leading indicators","Too many lagging indicators","No dashboard","Too few owners"],1],
+["Which of these is a leading indicator?",["Number of losses","Audit findings","Reconciliation backlog","Customer complaints"],2],
+["What should thresholds be linked to?",["Risk appetite","Last year's values","Keeping the dashboard green","The budget"],0],
+["According to the text, what is an early warning?",["A red breach","A rising trend while still green","A closed action","An audit finding"],1]]},
+ph:[["The KRI has breached its red threshold.","KRI kırmızı eşiğini aştı."],
+["The trend has been rising for three months.","Eğilim üç aydır yükseliyor."],
+["This gives us an early warning.","Bu bize erken uyarı veriyor."],
+["We will escalate this to the risk committee.","Bunu risk komitesine ileteceğiz."],
+["The backlog is back within tolerance.","Birikmiş iş yeniden tolerans içinde."]],
+g:{t:"Trend anlatımı — rise, fall, remain",n:"by değişimin miktarını, to ulaşılan değeri gösterir. rise / increase (artmak), fall / decrease (azalmak), remain stable (sabit kalmak), peak (zirve yapmak).",ex:["Failed payments rose by 12% to 340.","Staff turnover fell to 4% in October.","The backlog remained stable at around 900 items."]},
+w:{task:"Panoda kırmızı eşiği aşan bir KRI için 3 cümlelik yorum yaz: ne oldu, neden oldu, ne yapılacak.",kw:["breach","threshold","trend","escalate","action plan"],
+model:"The reconciliation backlog breached its red threshold this month, reaching 1,250 open items against a limit of 1,000. The upward trend started after the system migration in September, when two experienced staff moved to another team. We have escalated the breach to the Head of Operations and agreed an action plan — temporary staff support and an automated matching rule — and expect the backlog to return within tolerance by mid-January."}},
+
+{t:"Loss Data Collection",tr:"Kayıp verisi toplama",
+v:[
+["loss data collection","kayıp verisi toplama","The process of identifying, recording and validating operational loss events.","Loss data collection starts at branch level."],
+["gross loss","brüt kayıp","The loss amount before any recoveries.","The gross loss was 2.4 million lira."],
+["recovery","geri kazanım","An amount recovered after a loss, for example from a customer or an insurer.","After the insurance recovery, the net loss fell to 400,000 lira."],
+["net loss","net kayıp","The loss amount after recoveries.","The net loss is reported to the risk committee every quarter."],
+["provision","karşılık","An amount set aside in the accounts for an expected loss.","A provision was booked for the pending lawsuit."],
+["write-off","aktiften silme","Removing an amount from the balance sheet because it cannot be recovered.","The write-off was recorded as an operational loss."],
+["general ledger","genel muhasebe defteri","The bank's main accounting record of all financial transactions.","Every loss must be reconciled with the general ledger."],
+["date of discovery","tespit tarihi","The date on which the bank first became aware of the event.","The date of discovery was three months after the error occurred."],
+["boundary event","sınır olay","A loss that involves two risk types, such as a credit loss caused by an operational failure.","A loan granted on forged documents is a typical boundary event."],
+["reconciliation","mutabakat","Comparing two sets of records to make sure they agree.","The monthly reconciliation found twelve unrecorded losses."]],
+a:{t:"Loss data starts on the screen, not in a spreadsheet",p:[
+"Loss data collection is the backbone of operational risk management. Under the new Basel framework, ten years of loss data can influence capital, so completeness and accuracy are no longer optional.",
+"Each record should capture at least the gross loss, any recovery and the resulting net loss, together with key dates: the date of occurrence, the date of discovery and the accounting date. Events must also be mapped to a Basel event type and a business line.",
+"The biggest challenge is completeness. Many losses are booked in the general ledger as expenses, a provision or a write-off, and never reach the risk team. Regular reconciliation between the ledger and the loss database is therefore essential.",
+"The most effective solution is to capture losses at the source. When the screens that employees already use — refund screens, write-off approvals, legal provision entries — automatically feed the loss database, manual reporting becomes the exception. Data quality improves, and the risk team can spend its time on analysis rather than chasing information.",
+"A boundary event needs special care. A credit loss caused by forged documents is treated as credit risk for capital purposes, but it should still be flagged in the operational loss database so that its root cause can be analysed."],
+q:[["Which dates should a loss record capture?",["Only the accounting date","Occurrence, discovery and accounting dates","The audit date","The board meeting date"],1],
+["What is the biggest challenge in loss data?",["Completeness","Colour coding","Translation","Storage"],0],
+["What is the most effective solution?",["More spreadsheets","Capturing losses at the source","Fewer event types","Annual surveys"],1],
+["How should a credit loss caused by forged documents be treated?",["Ignored","Only as operational risk capital","As credit risk for capital, but flagged in the op loss database","Written off immediately"],2]]},
+ph:[["The gross loss amounted to two million lira.","Brüt kayıp iki milyon lira tutarındaydı."],
+["After recoveries, the net loss was much lower.","Geri kazanımlardan sonra net kayıp çok daha düşüktü."],
+["This loss was not reported to the risk team.","Bu kayıp risk ekibine raporlanmadı."],
+["Please reconcile the loss database with the general ledger.","Lütfen kayıp veritabanını genel muhasebe defteriyle mutabık hale getirin."],
+["The event was discovered during a routine review.","Olay rutin bir inceleme sırasında tespit edildi."]],
+g:{t:"Sayılar ve tutarlar",n:"İngilizcede ondalık ayırıcı nokta, binlik ayırıcı virgüldür: 2.4 million = 2,4 milyon; 1,250 = bin iki yüz elli. “amounted to” (… tutarında oldu) ve “net of recoveries” (geri kazanımlar düşülmüş) sık kullanılır.",ex:["The gross loss amounted to 2.4 million lira.","Net of recoveries, the loss was 400,000 lira.","The loss represents 0.3% of gross income."]},
+w:{task:"Bir kayıp olayını İngilizce kayda geçir: ne oldu, brüt kayıp, geri kazanım, net kayıp, tespit tarihi ve olay türü.",kw:["gross loss","recovery","net loss","date of discovery","event type"],
+model:"On 14 October, a branch employee transferred a customer's funds to the wrong account because two account numbers were similar. The error was identified on 16 October, which is the date of discovery. The gross loss was 850,000 lira. The receiving customer returned part of the funds, so the recovery amounted to 600,000 lira and the net loss is 250,000 lira. The event is mapped to the Basel event type “Execution, Delivery and Process Management”."}},
+
+{t:"Business Continuity and Resilience",tr:"İş sürekliliği ve dayanıklılık",
+v:[
+["business continuity plan","iş sürekliliği planı","A documented plan for keeping critical services running during a disruption.","The business continuity plan is tested twice a year."],
+["business impact analysis","iş etki analizi","An analysis of how a disruption to a process would affect the bank over time.","The business impact analysis identified 42 critical processes."],
+["recovery time objective","kurtarma süresi hedefi","The maximum acceptable time to restore a process after a disruption.","The recovery time objective for card payments is two hours."],
+["recovery point objective","kurtarma noktası hedefi","The maximum acceptable amount of data loss, measured in time.","A recovery point objective of fifteen minutes requires near real-time replication."],
+["critical process","kritik süreç","A process whose disruption would cause serious harm to customers or the bank.","Salary payments are classified as a critical process."],
+["disaster recovery site","felaket kurtarma merkezi","A secondary location with systems ready to take over if the main site fails.","The disaster recovery site is located in a different region."],
+["operational resilience","operasyonel dayanıklılık","The ability to prevent, adapt to, respond to and recover from disruptions.","Operational resilience is now a board-level priority."],
+["impact tolerance","etki toleransı","The maximum disruption to an important service that can be tolerated.","We set an impact tolerance of four hours for mobile banking."],
+["scenario analysis","senaryo analizi","Assessing severe but plausible events to estimate their impact.","The scenario analysis assumed a major earthquake in Istanbul."],
+["single point of failure","tek hata noktası","One component whose failure stops the whole process.","The old network switch was a single point of failure."]],
+a:{t:"Earthquakes, outages and the shift to resilience",p:[
+"For a bank in Türkiye, a major earthquake is not a theoretical scenario. A business continuity plan must assume that buildings, people, power and telecommunications may all be unavailable at the same time.",
+"The starting point is the business impact analysis. It identifies each critical process and sets two key targets: the recovery time objective — how quickly the process must be restored — and the recovery point objective — how much data the bank can afford to lose.",
+"Traditional continuity planning focuses on systems and buildings. Operational resilience takes a broader view. It starts from important services to customers, such as payments or cash withdrawals, and asks how much disruption is acceptable. This limit is called the impact tolerance.",
+"Scenario analysis then tests whether the bank can stay within that tolerance under severe but plausible events. These tests often reveal a single point of failure: a disaster recovery site in the same seismic zone, a key supplier with no alternative, or a process that only two people know how to run.",
+"The lesson is simple: a plan that has never been tested is only a document."],
+q:[["What does the recovery time objective describe?",["How much data can be lost","How quickly a process must be restored","The number of staff needed","The cost of the backup site"],1],
+["Where does operational resilience start?",["Buildings","Important services to customers","IT budgets","Audit findings"],1],
+["Which example of a single point of failure appears in the text?",["A tested plan","A recovery site in the same seismic zone","Two suppliers","Daily backups"],1],
+["What does the final sentence mean?",["Plans are unnecessary","An untested plan has little real value","Documents are important","Testing is too expensive"],1]]},
+ph:[["The plan has not been tested this year.","Plan bu yıl test edilmedi."],
+["We recovered all critical services within the target time.","Tüm kritik hizmetleri hedef süre içinde kurtardık."],
+["This supplier is a single point of failure.","Bu tedarikçi tek hata noktası."],
+["What is the recovery time objective for this process?","Bu sürecin kurtarma süresi hedefi nedir?"],
+["If the main site fails, the backup site will take over.","Ana merkez çökerse yedek merkez devreye girecek."]],
+g:{t:"Conditionals — senaryo cümleleri",n:"Gerçekçi senaryo: If + present, will. Varsayımsal durum: If + past, would. “Unless” ise “-medikçe / -mazsa” anlamı taşır.",ex:["If the main site fails, the backup site will take over.","If we had a second supplier, we would recover faster.","Unless the plan is tested, we cannot rely on it."]},
+w:{task:"Deprem senaryo testinin sonuçlarını risk komitesine kısaca bildir.",kw:["scenario analysis","recovery time objective","impact tolerance","single point of failure","disaster recovery site"],
+model:"Last month we ran a scenario analysis based on a major earthquake in Istanbul. Card payments and mobile banking were restored within their recovery time objective, and both services stayed within impact tolerance. However, the test revealed a single point of failure: the call centre depends on one telecom provider whose network runs through the affected area. We recommend adding a second provider and moving part of the call-centre capacity to the disaster recovery site."}},
+
+{t:"Governance and the Three Lines",tr:"Yönetişim ve üç hat modeli",
+v:[
+["three lines model","üç hat modeli","A governance model that separates risk ownership, oversight and independent assurance.","The three lines model clarifies who does what in risk management."],
+["first line","birinci hat","Business and support units that own and manage risks day to day.","The first line is responsible for performing controls."],
+["second line","ikinci hat","Risk management and compliance functions that set frameworks and challenge the first line.","The second line reviewed the new product before launch."],
+["internal audit","iç denetim","The independent function that provides assurance to the board.","Internal audit will test the KRI framework next quarter."],
+["board of directors","yönetim kurulu","The body ultimately responsible for the bank's strategy and risk appetite.","The board of directors approved the risk appetite statement."],
+["risk committee","risk komitesi","A committee that oversees the bank's risk profile on behalf of the board.","The risk committee meets every quarter."],
+["accountability","hesap verebilirlik","Being clearly responsible for a decision or an outcome.","Clear accountability is the foundation of good governance."],
+["oversight","gözetim","Monitoring and supervising activities to make sure they are done properly.","The committee provides oversight of operational risk."],
+["segregation of duties","görevler ayrılığı","Splitting key tasks between people so that no one controls a whole transaction.","Segregation of duties prevents one person from creating and approving the same payment."],
+["risk culture","risk kültürü","The shared values and behaviours that shape how people handle risk.","A strong risk culture encourages people to report mistakes."]],
+a:{t:"Who owns the risk?",p:[
+"The three lines model answers a simple question: who is responsible for what? The first line — branches, operations, product and IT teams — owns the risks it creates and runs the controls. The second line, including operational risk management and compliance, designs the framework, monitors the risk profile and provides independent challenge. Internal audit, the third line, gives independent assurance to the board of directors.",
+"In practice, the lines often blur. When the second line performs controls itself, the first line feels less accountable. When the first line sees risk as “the risk department's job”, errors are hidden rather than reported.",
+"Strong governance needs clear accountability at every level. The risk committee provides oversight and sets expectations; risk owners in the first line are named and measured; and basic principles such as segregation of duties are built into systems rather than left to individuals.",
+"None of this works without a healthy risk culture. In a good culture, an employee who reports a mistake is thanked, not blamed — because the bank learns more from an honest report than from a perfect-looking dashboard."],
+q:[["Who owns and manages risks day to day?",["Internal audit","The first line","The board","The regulator"],1],
+["What happens when the second line performs controls itself?",["The first line feels less accountable","Audit stops","Losses disappear","Nothing changes"],0],
+["Where should segregation of duties be built?",["Into people's memory","Into systems","Into the annual report","Into the audit plan"],1],
+["In a good risk culture, a person who reports a mistake is…",["blamed","thanked","ignored","transferred"],1]]},
+ph:[["The first line owns the risk.","Riskin sahibi birinci hattır."],
+["The second line provides independent challenge.","İkinci hat bağımsız sorgulama sağlar."],
+["This finding was raised by internal audit.","Bu bulgu iç denetim tarafından tespit edildi."],
+["The same person cannot create and approve a payment.","Aynı kişi bir ödemeyi hem oluşturup hem onaylayamaz."],
+["We want people to report mistakes, not hide them.","İnsanların hataları gizlemesini değil, bildirmesini istiyoruz."]],
+g:{t:"Sorumluluk ifadeleri",n:"be responsible for + -ing (bir işten sorumlu olmak), be accountable to (birine hesap vermek), report to (birine bağlı çalışmak). Görev tanımlarında ve politika metinlerinde sık geçer.",ex:["The first line is responsible for performing controls.","The CRO is accountable to the board.","The operational risk team reports to the CRO."]},
+w:{task:"Bir şube müdürüne riskin neden birinci hatta ait olduğunu nazik ama net bir dille açıkla.",kw:["first line","accountability","risk owner","segregation of duties","risk culture"],
+model:"As the first line, your branch is closest to customers and to the processes where errors happen, so you are the natural risk owner. Our team in the second line sets the framework and challenges the ratings, but we cannot run your controls for you. Clear accountability also protects your staff: when segregation of duties is built into the system, no one has to rely on memory. Most importantly, we want a risk culture where reporting a mistake is seen as a contribution, not a failure."}},
+
+{t:"Fraud, Cyber and Third Parties",tr:"Dolandırıcılık, siber ve üçüncü taraflar",
+v:[
+["internal fraud","iç suistimal","Fraud involving at least one employee of the bank.","The internal fraud case involved a teller and an outside accomplice."],
+["external fraud","dış dolandırıcılık","Fraud committed by third parties without employee involvement.","External fraud losses rose sharply because of phishing."],
+["phishing","oltalama","Tricking people into revealing passwords or other data through fake messages.","Customers received phishing messages that looked like bank SMS."],
+["social engineering","sosyal mühendislik","Manipulating people into breaking security procedures.","The fraudster used social engineering to obtain the one-time password."],
+["data breach","veri ihlali","Unauthorised access to, or disclosure of, confidential data.","A data breach must be reported to the data protection authority without delay."],
+["outsourcing","dış kaynak kullanımı","Using an external provider to perform services the bank would otherwise do itself.","Outsourcing a critical service requires a detailed risk assessment."],
+["third-party risk","üçüncü taraf riski","The risk arising from suppliers, vendors and other external partners.","Cloud services have increased our third-party risk."],
+["due diligence","ön inceleme","A careful review of a partner before entering into an agreement.","We performed due diligence on the new card processor."],
+["service level agreement","hizmet seviyesi anlaşması","A contract that defines the expected performance of a service.","The vendor breached the service level agreement twice this month."],
+["vulnerability","zafiyet","A weakness that could be exploited by an attacker.","The penetration test found a critical vulnerability."]],
+a:{t:"Fraud has moved from the branch to the phone",p:[
+"Fraud used to be associated with forged signatures and cash counters. Today, most external fraud starts on a phone screen. Phishing messages and social engineering calls persuade customers to share passwords or to approve transactions themselves.",
+"These attacks are hard to stop with traditional controls, because the customer is technically authorised. Banks are responding with behavioural analytics, delays on unusual transfers and clearer warnings in the mobile app — controls that protect customers without adding friction for everyone.",
+"Internal fraud is less frequent but often more costly, because insiders know where controls are weak. Segregation of duties, access reviews and mandatory leave remain the best defences.",
+"At the same time, more services depend on third parties: card processors, cloud providers and software vendors. Managing third-party risk starts with due diligence before signing, continues with monitoring against the service level agreement, and must include an exit plan. Outsourcing a service does not outsource the responsibility: if a vendor suffers a data breach, regulators and customers will still hold the bank accountable."],
+q:[["Where does most external fraud start today?",["At the cash counter","On a phone screen","In the vault","In the audit department"],1],
+["Why are these attacks hard to stop?",["The customer is technically authorised","They are rare","They are internal","They are legal"],0],
+["Which is a defence against internal fraud?",["Mandatory leave","More phishing tests for customers","Fewer access reviews","Longer contracts"],0],
+["What does “outsourcing a service does not outsource the responsibility” mean?",["The vendor becomes responsible","The bank remains accountable","The regulator takes responsibility","Nobody is responsible"],1]]},
+ph:[["The customer was a victim of a phishing attack.","Müşteri bir oltalama saldırısının mağduru oldu."],
+["The vendor did not meet the agreed service levels.","Tedarikçi kararlaştırılan hizmet seviyelerini karşılamadı."],
+["We completed due diligence before signing the contract.","Sözleşmeyi imzalamadan önce ön incelemeyi tamamladık."],
+["Outsourcing does not transfer our responsibility.","Dış kaynak kullanımı sorumluluğumuzu devretmez."],
+["The vulnerability was fixed within 24 hours.","Zafiyet 24 saat içinde giderildi."]],
+g:{t:"Reporting verbs — bulguları aktarmak",n:"İnceleme ve olay notlarında başkalarının söylediklerini veya bulguları aktarırken confirm, claim, reveal, state + that kullanılır. claim, iddianın henüz doğrulanmadığını ima eder.",ex:["The vendor confirmed that the outage was caused by a software update.","The customer claimed that he had not shared his password.","The investigation revealed that controls had been bypassed."]},
+w:{task:"Kart işlemcisi tedarikçinin SLA ihlali hakkında üst yönetime kısa bir not yaz.",kw:["third-party risk","service level agreement","due diligence","outsourcing","escalate"],
+model:"Our card processor breached the service level agreement twice in November, with authorisation outages of 45 and 70 minutes. Both incidents affected customers at peak hours. This raises our third-party risk, since the processor supports a critical service and we have no tested alternative. We propose to escalate the issue to the vendor's senior management, request a remediation plan within two weeks, and update our due diligence file and exit plan. Outsourcing the service does not reduce our responsibility to customers."}},
+
+{t:"Reporting to the Board",tr:"Üst yönetime ve komiteye raporlama",
+v:[
+["executive summary","yönetici özeti","A short section that states the key messages for senior readers.","Please keep the executive summary to half a page."],
+["key takeaway","ana mesaj","The single most important point the audience should remember.","The key takeaway is that losses are falling but fraud is rising."],
+["deep dive","derinlemesine inceleme","A detailed analysis of one specific topic.","The committee asked for a deep dive on card fraud."],
+["remediation","iyileştirme","The work done to fix an identified weakness.","Remediation of the audit findings is 80% complete."],
+["stakeholder","paydaş","A person or group with an interest in a decision or outcome.","We aligned with every stakeholder before the meeting."],
+["sign-off","onay","Formal approval of a document or decision.","We need sign-off from the CRO by Friday."],
+["follow-up","takip","An action or message that continues an earlier discussion.","I will send a follow-up note after the meeting."],
+["on track","planlandığı gibi","Progressing as planned.","The project is on track for go-live in March."],
+["overdue","gecikmiş","Not completed by the agreed deadline.","Three action plans are overdue by more than 90 days."],
+["going forward","bundan sonra","From now on; in the future.","Going forward, KRI reports will be produced monthly."]],
+a:{t:"Talking to the board: say less, mean more",p:[
+"Board members read dozens of reports before every meeting. A risk report that starts with methodology will probably not be read to the end. Start with the executive summary and the key takeaway: what has changed, why it matters and what you need from the board.",
+"A useful structure is “situation, impact, action”. For example: “Card fraud losses rose this quarter. The trend is driven by social engineering. We propose stronger transfer limits for newly registered devices and ask the committee to approve the change.”",
+"Use numbers carefully. One clear figure with a comparison is better than a full table. Say whether remediation is on track or overdue, and name the owner. If you need a decision or a sign-off, say so explicitly — and send a short follow-up note after the meeting.",
+"Finally, frame operational risk in terms the board cares about: customer experience, efficiency and resilience. “Manual hand-offs cause most of our payment errors and delay customers by a day” is more powerful than “the residual risk rating is medium-high”."],
+q:[["What should a board report start with?",["Methodology","The executive summary and key takeaway","A full data table","Definitions"],1],
+["What does the “situation, impact, action” structure help with?",["Keeping messages clear","Calculating capital","Writing policies","Testing controls"],0],
+["What should you say explicitly?",["That you need a decision or sign-off","The history of Basel","Every KRI value","Your job title"],0],
+["How should operational risk be framed for the board?",["Only in technical ratings","In terms of customer experience, efficiency and resilience","As a compliance burden","As an IT issue"],1]]},
+ph:[["Let me start with the key takeaway.","Ana mesajla başlayayım."],
+["Three actions are overdue, and we need your support.","Üç aksiyon gecikmiş durumda ve desteğinize ihtiyacımız var."],
+["The remediation is on track for March.","İyileştirme çalışması Mart için planlandığı gibi ilerliyor."],
+["We would like to ask the committee for approval.","Komiteden onay talep etmek istiyoruz."],
+["To sum up, losses are down but fraud is rising.","Özetle, kayıplar azalıyor ama dolandırıcılık artıyor."]],
+g:{t:"Signposting — sunum geçişleri",n:"Komite sunumlarında dinleyiciyi yönlendiren kalıplar: açılış (Let me start with…), geçiş (Moving on to…), özet (To sum up…) ve talep (I would like to ask…).",ex:["Let me start with the key takeaway.","Moving on to fraud, the picture is less positive.","To sum up, I would like to ask the committee to approve the new limits."]},
+w:{task:"Çeyreklik operasyonel risk raporu için 4 cümlelik bir yönetici özeti yaz.",kw:["key takeaway","on track","overdue","remediation","sign-off"],
+model:"The key takeaway this quarter is that total operational losses fell by 18%, while external fraud through social engineering continues to rise. Remediation of last year's audit findings is on track, with 85% of actions completed. Three action plans in IT access management are overdue by more than 90 days, and we need the committee's support to prioritise them. Finally, we ask for sign-off on new transfer limits for newly registered devices."}}
+];
+
+/* Türkçe tanım + akılda kalıcı tüyo (her ünitede terim sırasıyla) */
+const X=[
+[["Yetersiz veya başarısız iç süreçler, insanlar ve sistemlerden ya da dış olaylardan kaynaklanan kayıp riski.","Dört kaynağı “SİSD” ile hatırla: Süreç, İnsan, Sistem, Dış olay. Operasyon işin mutfağıdır; mutfakta yanan her şey op risktir."],
+["Bankaya finansal kayıp ya da başka bir olumsuz etki yaşatan olay.","loss, “lose” (kaybetmek) fiilinden gelir. Kaybettiren olay = loss event."],
+["Kayba yol açabilecekken zamanında durdurulan olay.","near = yakın, miss = ıskalamak. Kurşun çok yakından ıskaladı: “ramak kala”nın birebir karşılığı."],
+["Bir olayın gerçekleşmesinin temel nedeni.","root = kök (bitkinin kökü). Yaprağı budamak yetmez, kökü bul."],
+["Bir riski önlemek, tespit etmek ya da azaltmak için tasarlanmış önlem.","Türkçedeki “kontrol” ile aynı. Söylerken vurgu sonda: kın-TROUL."],
+["Bankanın hedeflerine ulaşmak için üstlenmeye razı olduğu risk miktarı ve türü.","appetite = iştah (aperatif ile aynı kök). Ne kadar risk “yiyebilirsin”?"],
+["Hiçbir kontrol uygulanmadan önceki risk seviyesi.","inherit = miras almak. Süreçle birlikte doğuştan gelen risk."],
+["Kontroller uygulandıktan sonra geriye kalan risk seviyesi.","residue = tortu. Fincanın dibinde kalan telve = residual risk."],
+["Bir riskin olasılığını veya etkisini azaltmak.","“mitigate”i “mini-gate” gibi düşün: riski mini yap. Yok etmek değil (eliminate), azaltmak."],
+["Bankanın olası bir kayba açık olma derecesi.","expose = açığa çıkarmak; fotoğraftaki “pozlama” da exposure’dır. Ne kadar açıktasın?"]],
+[["Bankanın riskleri karşılığında tutması gereken asgari sermaye tutarı.","require = gerektirmek. Riskin “depozitosu” gibi düşün."],
+["Basel III’te operasyonel risk sermayesi için eski yöntemlerin yerine gelen tek standart yöntem.","Herkese tek beden: standard. İngiliz yazımı -ised, Amerikan yazımı -ized; ikisi de doğru."],
+["Bankanın iş hacminin büyüklüğünü finansal tablolardan ölçen gösterge.","indicator = gösterge; arabadaki sinyal lambası da indicator. Bankanın büyüklüğüne sinyal veren rakam."],
+["Sermayeyi bankanın kendi geçmiş kayıplarına göre ayarlayan çarpan.","multiply = çarpmak (multiplication table = çarpım tablosu). Çok kayıp → büyük çarpan → yüksek sermaye."],
+["Bankaları denetleyen kamu otoritesi; Türkiye’de BDDK.","Türkçede de “regüle etmek” deriz. BDDK = BRSA = regulator."],
+["Kanunlara, düzenlemelere ve iç politikalara uygun hareket etmek.","comply = uymak. Uyum Başkanlığı = Compliance. Söylenişi: kım-PLAY-ıns."],
+["Bankanın kendi sermaye değerlendirmesi (İSEDES/ICAAP) dahil denetimsel gözden geçirme süreci.","pillar = sütun. Basel’in 3 sütunu: 1 asgari sermaye, 2 denetim, 3 piyasa disiplini."],
+["Risk ve sermayeye ilişkin bilgilerin piyasa katılımcıları için yayımlanması.","close = kapatmak, dis-close = kapağı açmak. Bilgiyi açığa çıkarırsın."],
+["Operasyonel kayıpları sınıflandıran yedi Basel kategorisinden biri.","Yedi tür: iç suistimal, dış dolandırıcılık, çalışan uygulamaları, müşteri ve ürün, fiziki varlık hasarı, sistem kesintisi, süreç yönetimi."],
+["Üstündeki tutarların kaydedilmesi veya raporlanması gereken asgari değer.","threshold = kapı eşiği. Eşikten içeri adım atan kayıp sisteme girer. Söylenişi: “threş-hould”."]],
+[["İş birimlerinin kendi risklerini ve kontrollerini yapılandırılmış biçimde değerlendirmesi.","self = kendi. Birim aynaya bakar; risklerini ve kontrollerini kendisi puanlar."],
+["Bir risk olayının gerçekleşme ihtimali.","likely = muhtemel. “Ne kadar likely?” sorusunun ismi likelihood."],
+["Risk olayı gerçekleşirse doğuracağı sonucun büyüklüğü.","impact = darbe, çarpma (meteor impact). Darbe ne kadar sert?"],
+["Riskleri olasılık ve etkiye göre renklerle gösteren grafik.","heat = sıcaklık. Kırmızı sıcak ve tehlikeli, yeşil serin."],
+["Bir kontrolün, yazıldığı haliyle riski karşılayabilecek nitelikte olup olmadığı.","Mimarın çizimi gibi: kâğıt üzerinde plan. Bina henüz kullanılmadı."],
+["Bir kontrolün uygulamada zaman içinde gerçekten işleyip işlemediği.","effective = işe yarayan. Çizim değil; binanın depremde ayakta kalması."],
+["Belirli bir riskin yönetiminden hesap veren kişi.","owner = sahip (homeowner = ev sahibi). Çatı akarsa hesabı ev sahibi verir."],
+["Bir zafiyeti gidermek için üzerinde anlaşılan adımlar, sorumlular ve tarihler.","Üç soruyu cevaplar: what, who, when — ne, kim, ne zaman."],
+["Bir süreçteki adımları, rolleri ve el değiştirmeleri gösteren diyagram.","map = harita. Sürecin Google Maps’i: iş kimden kime, hangi yoldan geçiyor?"],
+["Katılımcıların riskleri birlikte değerlendirdiği moderasyonlu toplantı.","work + shop = atölye. Atölyede olduğu gibi el birliğiyle çalışılır."]],
+[["Bir riskin seviyesindeki değişimi gösteren ölçüt.","Arabadaki yağ lambası: motor bozulmadan önce yanar. KPI performansı, KRI riski ölçer."],
+["Bir KRI’nin yakından izlenmesi gereken uyarı seviyesi.","amber = kehribar rengi. İngilizler trafikteki sarı ışığa “amber” der."],
+["Bir KRI’nin belirlenen limiti aşması durumu.","breach = surda gedik açmak. Limit duvarı delindi. “Data breach” ile aynı kelime."],
+["Kayıp oluşmadan önce riske dair uyarı veren ölçüt.","lead = önden gitmek (leader = lider). Olayların önünde koşan gösterge."],
+["Zaten gerçekleşmiş olayları yansıtan ölçüt.","lag = geride kalmak; oyunlardaki “lag” gecikmedir. Olayların arkasından gelir."],
+["Bir değerin zaman içinde ilerlediği genel yön.","Türkçedeki “trend” ile aynı. Tek değere değil, yöne bak."],
+["Sorun ciddileşmeden önce harekete geçmeyi sağlayan sinyal.","Deprem erken uyarı sistemi = earthquake early warning system."],
+["Temel ölçütlerin tek sayfada veya ekranda görsel özeti.","Arabanın gösterge paneli = dashboard. Hız, yakıt, uyarılar tek bakışta."],
+["Bir konuyu karar için üst yönetim kademesine taşımak.","escalator = yürüyen merdiven. Konuyu bir üst kata çıkarırsın."],
+["Birikmiş ve henüz işlenmemiş iş hacmi.","back + log: şöminenin arkasına yığılmış odunlar. İşlenmeyi bekleyen yığın."]],
+[["Operasyonel kayıp olaylarının tespit edilmesi, kaydedilmesi ve doğrulanması süreci.","collect = toplamak (koleksiyon). Kayıp koleksiyonunda eksik parça olmasın."],
+["Geri kazanımlar düşülmeden önceki kayıp tutarı.","Brüt maaş = gross salary. Kesintiden önceki büyük rakam."],
+["Kayıp sonrası müşteriden, sigortadan vb. geri alınan tutar.","recover = iyileşmek. Hastalıktan iyileşir gibi paranın bir kısmı geri döner."],
+["Geri kazanımlar düşüldükten sonraki kayıp tutarı.","Net maaş gibi: gross − recovery = net."],
+["Beklenen bir kayıp için hesaplarda ayrılan tutar.","provision = erzak. Kışlık erzak gibi kötü gün için kenara ayrılır."],
+["Geri alınamayacağı için bir tutarın bilançodan çıkarılması.","write off: defterde kalemle üstünü çizip silmek."],
+["Bankanın tüm finansal işlemlerinin tutulduğu ana muhasebe kaydı.","ledger = defter; blockchain’e “distributed ledger” denir. Genel = ana defter."],
+["Bankanın olaydan ilk haberdar olduğu tarih.","discover = keşfetmek (Discovery Channel). Olayın keşfedildiği gün."],
+["İki risk türünü birden içeren kayıp; örneğin operasyonel hatadan doğan kredi kaybı.","boundary = hudut. Kredi riski ile op riskin sınırında duran olay."],
+["İki kayıt setinin birbiriyle uyuştuğundan emin olmak için karşılaştırılması.","reconcile = barıştırmak. İki küs kaydı barıştırırsın: mutabakat."]],
+[["Bir kesinti sırasında kritik hizmetleri sürdürmek için hazırlanmış yazılı plan.","continue = devam etmek. “İş devam etsin” planı."],
+["Bir süreçteki kesintinin zaman içinde bankayı nasıl etkileyeceğinin analizi.","Darbe + zaman: 1 saat, 1 gün, 1 hafta durursak ne olur?"],
+["Kesinti sonrası bir süreci yeniden çalıştırmak için kabul edilebilir azami süre.","RTO’daki T = Time: “Ne kadar sürede ayağa kalkarım?” İleriye bakar."],
+["Kabul edilebilir azami veri kaybı, zaman cinsinden.","RPO’daki P = Point: “Hangi noktaya geri dönerim?” Son yedeğe, yani geriye bakar."],
+["Kesintisi müşterilere ya da bankaya ciddi zarar verecek süreç.","critical care = yoğun bakım. İlk kurtarılacak olan."],
+["Ana merkez çökerse devreye girecek sistemlerin bulunduğu ikincil lokasyon.","Felaket (disaster) anında kurtarma (recovery) yapılan yer (site): yedek ev."],
+["Kesintileri önleme, uyum sağlama, müdahale etme ve toparlanma kabiliyeti.","resilient = esnek. Söğüt dalı gibi eğilir ama kırılmaz."],
+["Önemli bir hizmette tolere edilebilecek azami kesinti düzeyi.","tolerance = dayanma sınırı. Müşteri en fazla ne kadar beklemeye dayanır?"],
+["Ağır ama makul olayların etkisini tahmin etmek için değerlendirilmesi.","Film senaryosu gibi kurgula: “Ya İstanbul’da büyük deprem olursa?”"],
+["Arızalanınca tüm süreci durduran tek bileşen.","Zincirin tek halkası: o koparsa hepsi düşer. Tek köprü, tek tedarikçi, tek uzman."]],
+[["Risk sahipliğini, gözetimi ve bağımsız güvenceyi ayıran yönetişim modeli.","Maç gibi: 1. hat oynar, 2. hat hakemlik eder, 3. hat VAR’dır."],
+["Riskleri günlük olarak sahiplenen ve yöneten iş ve destek birimleri.","Cephenin ön hattı: şube, operasyon, ürün. Riski üreten de yöneten de onlar."],
+["Çerçeveyi belirleyen ve birinci hattı sorgulayan risk yönetimi ve uyum fonksiyonları.","İkinci hat kuralı koyar, ölçer ve sorgular (challenge)."],
+["Yönetim kuruluna bağımsız güvence veren fonksiyon.","audit, audio ile aynı kökten (dinlemek): eskiden hesaplar sesli okunarak denetlenirdi."],
+["Bankanın stratejisinden ve risk iştahından nihai olarak sorumlu organ.","board = masa. Yöneticilerin etrafında oturduğu masa: boardroom."],
+["Yönetim kurulu adına bankanın risk profilini gözeten komite.","Yazımına dikkat: committee’de çift m, çift t, çift e var."],
+["Bir karar ya da sonuçtan açıkça sorumlu olmak.","account = hesap. Responsible işi yapar, accountable hesabını verir."],
+["Faaliyetlerin doğru yürütüldüğünden emin olmak için yapılan izleme ve gözetim.","over + sight = yukarıdan bakış. Dikkat: “an oversight” gözden kaçan hata da demektir."],
+["Kimse bir işlemin tamamını kontrol etmesin diye kritik görevlerin kişiler arasında bölünmesi.","segregate = ayırmak. Ödemeyi giren ile onaylayan aynı kişi olmaz: maker–checker."],
+["İnsanların riske yaklaşımını belirleyen ortak değerler ve davranışlar.","Kimse bakmazken ne yapıldığı = risk kültürü."]],
+[["En az bir banka çalışanının dahil olduğu suistimal.","internal organs = iç organlar. fraud “frod” diye okunur."],
+["Çalışan dahli olmadan üçüncü kişilerce yapılan dolandırıcılık.","external = dış (exterior). Dışarıdan gelen hırsız."],
+["Sahte mesajlarla kişileri şifre gibi bilgilerini vermeye kandırmak.","fishing ile aynı okunur: oltaya yem atıp şifre avlamak."],
+["İnsanları güvenlik prosedürlerini çiğnemeye yönlendiren manipülasyon.","Sistemi değil insanı hacklemek: “Bankadan arıyorum, kodu söyler misiniz?”"],
+["Gizli verilere yetkisiz erişim veya bu verilerin ifşası.","KRI breach ile aynı kelime: veri surunda açılan gedik."],
+["Bankanın kendi yapacağı hizmetleri dış bir sağlayıcıya yaptırması.","out + source: kaynak dışarıda. Türkçede de “outsource etmek” denir."],
+["Tedarikçi, satıcı ve diğer dış iş ortaklarından kaynaklanan risk.","Banka ve müşteri iki taraf; aradaki hizmet sağlayıcı üçüncü taraf."],
+["Bir anlaşmaya girmeden önce karşı tarafın dikkatlice incelenmesi.","due = gereken, diligence = özen. “Gereken özen”: imzadan önce ödevini yap."],
+["Bir hizmetin beklenen performansını tanımlayan sözleşme.","SLA hizmetin “seviyesini” yazar: %99,9 erişilebilirlik, 2 saatte müdahale gibi."],
+["Bir saldırganın istismar edebileceği zayıflık.","vulnerable = savunmasız. Aşil topuğu bir vulnerability’dir."]],
+[["Üst düzey okuyucular için ana mesajları veren kısa bölüm.","executive = yönetici. Genel Müdür sadece bunu okuyacakmış gibi yaz."],
+["Dinleyicinin aklında kalması gereken en önemli nokta.","takeaway = paket servis! Toplantıdan paketleyip götürülen tek mesaj."],
+["Belirli bir konunun ayrıntılı analizi.","deep = derin, dive = dalış. Konunun dibine dalmak."],
+["Tespit edilen bir zafiyeti gidermek için yapılan çalışma.","remedy = çare, ilaç. Bulguya ilaç vermek."],
+["Bir karar ya da sonuçta çıkarı olan kişi ya da grup.","stake = masaya konan pay. Masada payı olan herkes."],
+["Bir doküman ya da kararın resmi onayı.","sign = imza. İmzayı atıp dosyayı kapatırsın (off)."],
+["Önceki bir görüşmeyi devam ettiren aksiyon ya da mesaj.","follow = takip etmek (Instagram’da follow). Toplantı sonrası takip maili."],
+["Planlandığı gibi ilerleyen.","track = ray. Tren rayında = yolunda. Tersi: off track."],
+["Kararlaştırılan son tarihe kadar tamamlanmamış.","due = vadesi gelen, over = geçmiş. Vadesi geçmiş fatura gibi."],
+["Bundan sonra; ileride.","Yönetici İngilizcesinin klasiği. Cümle başında kullan: “Going forward, …”"]]
+];
+
+/* Türkçe okunuş + örnek cümlenin Türkçesi (BÜYÜK harfli hece vurguludur) */
+const P=[
+[["a-pı-REY-şı-nıl RİSK","Operasyonel risk bankanın her ürününde, sürecinde ve sisteminde vardır."],
+["LOS i-VENT","Eşiğin üzerindeki her kayıp olayı beş iş günü içinde kaydedilmelidir."],
+["NİR MİS","Ramak kala olay, ödeme onay sürecindeki bir zayıflığı ortaya çıkardı."],
+["RUUT KOOZ","Sadece belirtiyi düzeltmek değil, kök nedeni bulmamız gerekiyor."],
+["kın-TROUL","Dört göz ilkesi temel bir önleyici kontroldür."],
+["RİSK E-pı-tayt","Bu kayıp seviyesi risk iştahımız dahilinde."],
+["in-HİR-ınt RİSK","Nakit işlemlerinde doğal risk yüksektir."],
+["ri-Zİ-cu-ıl RİSK","Yeni kontrolden sonra artık risk orta olarak derecelendirildi."],
+["Mİ-ti-geyt","Mutabakatı otomatikleştirmek manuel hata riskini azaltacak."],
+["ik-SPOU-jır","Üçüncü taraf aksaklıklarına karşı maruz kaldığımız risk arttı."]],
+[["KE-pi-tıl ri-KUAYR-mınt","Yeni kurallar operasyonel risk için sermaye yükümlülüğünü değiştirdi."],
+["STEN-dır-dayzd ı-PROUÇ","Standart Yaklaşım kapsamında operasyonel risk sermayesi için artık içsel modeller kullanılmıyor."],
+["BİZ-nıs İN-di-key-tır","İş Göstergesi üç yıllık ortalama olarak hesaplanır."],
+["in-TÖR-nıl LOS MAL-ti-play-ır","Yoğun bir kayıp geçmişi İçsel Kayıp Çarpanını birin üzerine çıkarır."],
+["RE-gyu-ley-tır","Düzenleyici otorite olayla ilgili ayrıntılı bir rapor istedi."],
+["kım-PLAY-ıns","Yeni düzenlemeye uyum gelecek yıldan itibaren zorunlu."],
+["Pİ-lır TUU","İkinci Yapısal Blok kapsamında, Birinci Yapısal Blokta tam karşılanmayan riskleri değerlendiriyoruz."],
+["dis-KLOU-jır","Üçüncü Yapısal Blok açıklamaları operasyonel risk sermayesi rakamlarını içermelidir."],
+["i-VENT TAYP","Her kayıp bir Basel olay türüyle eşleştirilir."],
+["THREŞ-hould (th: dil ucu dişlerin arasında)","Eşiğin üzerindeki kayıplar hesaplamaya dahil edilir."]],
+[["RİSK ınd kın-TROUL SELF ı-SES-mınt · AR-Sİ-ES-EY","Şube ağı risk ve kontrol öz değerlendirmesini (RCSA) yılda bir kez tamamlar."],
+["LAYK-li-hud","Olay beş yıldır yaşanmadığı için olasılığı düşük olarak derecelendirdik."],
+["İM-pekt","Finansal etki bir milyon lirayı aşabilir."],
+["HİİT MEP","Isı haritası kırmızı bölgede üç risk gösteriyor."],
+["kın-TROUL di-ZAYN","Kontrol tasarımı yeterli ancak kontrol tutarlı biçimde uygulanmıyor."],
+["kın-TROUL i-FEK-tiv-nıs","Testler son iki çeyrek için kontrol etkinliğini doğruladı."],
+["RİSK OU-nır","Her risk sahibi nihai değerlendirmeyi onaylamalıdır."],
+["EK-şın PLEN","Aksiyon planının hedef tarihi 31 Mart."],
+["PROU-ses MEP","Süreç haritası dört manuel el değiştirmeyi ortaya çıkardı."],
+["VÖRK-şap","Operasyon ve BT ekipleriyle bir çalıştay düzenledik."]],
+[["Kİİ RİSK İN-di-key-tır · KEY-AR-AY","Başarısız ödeme sayısı operasyonlar için bir anahtar risk göstergesidir (KRI)."],
+["EM-bır THREŞ-hould","Personel devir oranı sarı eşiği geçti."],
+["BRİİÇ","Kırmızı eşik aşımı iki gün içinde komiteye raporlanmalıdır."],
+["Lİİ-ding İN-di-key-tır","Sistem kapasite kullanımı faydalı bir öncü göstergedir."],
+["LE-ging İN-di-key-tır","Müşteri şikâyeti sayısı gecikmeli bir göstergedir."],
+["TREND","Eğilim art arda üç aydır yükseliyor."],
+["ÖR-li VOR-ning","KRI bize birikmiş iş konusunda erken uyarı verdi."],
+["DEŞ-bord","Gösterge paneli her pazartesi sabahı güncellenir."],
+["ES-kı-leyt","Konuyu risk yönetiminin en üst yöneticisine (CRO) ileteceğiz."],
+["BEK-log","Sistem geçişinden sonra mutabakat birikimi iki katına çıktı."]],
+[["LOS DEY-tı kı-LEK-şın","Kayıp verisi toplama şube seviyesinde başlar."],
+["GROUS LOS","Brüt kayıp 2,4 milyon liraydı."],
+["ri-KA-vı-ri","Sigortadan geri kazanımın ardından net kayıp 400.000 liraya düştü."],
+["NET LOS","Net kayıp her çeyrek risk komitesine raporlanır."],
+["prı-Vİ-jın","Devam eden dava için karşılık ayrıldı."],
+["RAYT-of","Aktiften silinen tutar operasyonel kayıp olarak kaydedildi."],
+["CE-nı-rıl LE-cır","Her kayıp genel muhasebe defteriyle mutabık hale getirilmelidir."],
+["DEYT ıv dis-KA-vı-ri","Tespit tarihi, hatanın gerçekleşmesinden üç ay sonraydı."],
+["BAUN-dı-ri i-VENT","Sahte belgelerle kullandırılan bir kredi tipik bir sınır olaydır."],
+["re-kın-si-li-EY-şın","Aylık mutabakat kaydedilmemiş on iki kayıp tespit etti."]],
+[["BİZ-nıs kon-ti-NYUU-ı-ti PLEN","İş sürekliliği planı yılda iki kez test edilir."],
+["BİZ-nıs İM-pekt ı-NE-lı-sis","İş etki analizi 42 kritik süreç belirledi."],
+["ri-KA-vı-ri TAYM ıb-CEK-tiv","Kartlı ödemeler için kurtarma süresi hedefi iki saattir."],
+["ri-KA-vı-ri POYNT ıb-CEK-tiv","On beş dakikalık bir kurtarma noktası hedefi, neredeyse anlık veri kopyalama gerektirir."],
+["KRİ-ti-kıl PROU-ses","Maaş ödemeleri kritik süreç olarak sınıflandırılır."],
+["di-ZAS-tır ri-KA-vı-ri SAYT","Felaket kurtarma merkezi farklı bir bölgede bulunuyor."],
+["a-pı-REY-şı-nıl ri-Zİ-li-ıns","Operasyonel dayanıklılık artık yönetim kurulu düzeyinde bir öncelik."],
+["İM-pekt TO-lı-rıns","Mobil bankacılık için dört saatlik etki toleransı belirledik."],
+["si-NAA-ri-ou ı-NE-lı-sis","Senaryo analizi İstanbul’da büyük bir deprem varsaydı."],
+["SİN-gıl POYNT ıv FEY-lyır","Eski ağ anahtarı tek hata noktasıydı."]],
+[["THRİİ LAYNZ MO-dıl","Üç hat modeli risk yönetiminde kimin ne yaptığını netleştirir."],
+["FÖRST LAYN","Kontrolleri uygulamaktan birinci hat sorumludur."],
+["SE-kınd LAYN","İkinci hat yeni ürünü lansmandan önce inceledi."],
+["in-TÖR-nıl O-dit","İç denetim gelecek çeyrekte KRI çerçevesini test edecek."],
+["BORD ıv dı-REK-tırz","Yönetim kurulu risk iştahı beyanını onayladı."],
+["RİSK kı-Mİ-ti","Risk komitesi her çeyrek toplanır."],
+["ı-kaun-tı-Bİ-lı-ti","Net hesap verebilirlik iyi yönetişimin temelidir."],
+["OU-vır-sayt","Komite operasyonel risk üzerinde gözetim sağlar."],
+["se-gri-GEY-şın ıv DYUU-tiz","Görevler ayrılığı, aynı ödemeyi tek kişinin hem oluşturup hem onaylamasını engeller."],
+["RİSK KAL-çır","Güçlü bir risk kültürü insanları hatalarını bildirmeye teşvik eder."]],
+[["in-TÖR-nıl FROD","İç suistimal vakasında bir gişe yetkilisi ve dışarıdan bir suç ortağı vardı."],
+["ik-STÖR-nıl FROD","Oltalama nedeniyle dış dolandırıcılık kayıpları keskin biçimde arttı."],
+["Fİ-şing","Müşteriler banka SMS’ine benzeyen oltalama mesajları aldı."],
+["SOU-şıl en-ci-Nİ-ring","Dolandırıcı tek kullanımlık şifreyi ele geçirmek için sosyal mühendislik kullandı."],
+["DEY-tı BRİİÇ","Veri ihlali gecikmeksizin kişisel verileri koruma otoritesine bildirilmelidir."],
+["AUT-sor-sing","Kritik bir hizmetin dışarıdan alınması ayrıntılı bir risk değerlendirmesi gerektirir."],
+["THÖRD-par-ti RİSK","Bulut hizmetleri üçüncü taraf riskimizi artırdı."],
+["DYUU Dİ-li-cıns","Yeni kart işlemcisi için ön inceleme yaptık."],
+["SÖR-vis LE-vıl ı-GRİİ-mınt","Tedarikçi bu ay hizmet seviyesi anlaşmasını iki kez ihlal etti."],
+["val-nı-rı-Bİ-lı-ti","Sızma testi kritik bir zafiyet buldu."]],
+[["ig-ZE-kyu-tiv SA-mı-ri","Lütfen yönetici özetini yarım sayfayla sınırlı tutun."],
+["Kİİ TEYK-ı-vey","Ana mesaj şu: kayıplar azalıyor ama dolandırıcılık artıyor."],
+["DİİP DAYV","Komite kart dolandırıcılığı hakkında derinlemesine bir inceleme istedi."],
+["ri-mii-di-EY-şın","Denetim bulgularının giderilmesi %80 oranında tamamlandı."],
+["STEYK-houl-dır","Toplantıdan önce tüm paydaşlarla mutabık kaldık."],
+["SAYN-of","Cumaya kadar CRO’dan onay almamız gerekiyor."],
+["FO-lou-ap","Toplantıdan sonra bir takip notu göndereceğim."],
+["ON TREK","Proje Mart’ta canlıya geçiş için planlandığı gibi ilerliyor."],
+["ou-vır-DYUU","Üç aksiyon planı 90 günden fazla gecikmiş durumda."],
+["GOU-ing FOR-vırd","Bundan sonra KRI raporları aylık olarak hazırlanacak."]]
+];
+
+/* ===================== HELPERS ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const dstr=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>dstr(new Date());
+const addDays=(s,n)=>{const [y,m,d]=s.split("-").map(Number);return dstr(new Date(y,m-1,d+n))};
+const dayNo=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const main=en=>en.replace(/\s*\(.*?\)\s*/g," ").trim();
+const alt=en=>(en.match(/\((.*?)\)/)||[])[1];
+
+const ICON={
+spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',
+path:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="5" r="2.5"/><circle cx="17" cy="12" r="2.5"/><circle cx="7" cy="19" r="2.5"/><path d="M9.3 6.2l5.4 4.6M14.7 13.2l-5.4 4.6"/></svg>',
+review:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="14" height="13" rx="2.5"/><path d="M7 4h11.5A2.5 2.5 0 0 1 21 6.5V16"/></svg>',
+book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5.5C6 4 9 4 12 6c3-2 6-2 9-.5V19c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z"/><path d="M12 6v13.5"/></svg>',
+games:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4v-4a2 2 0 1 0 0-4z"/></svg>',
+words:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>',
+flame:'<svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-4px"><path d="M12 2c1 3.5 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4 2.4-5.2.3 1.6 1 2.7 2.1 3.2C10.6 8.3 11 5 12 2z" fill="#E3906B"/></svg>'
+};
+const prHTML=w=>`<p class="pron" title="Büyük harfli hece vurguludur">okunuşu: ${esc(w.pr)}</p>`;
+const exHTML=w=>`<div class="para"><p class="ex">${esc(w.ex)}</p>${spk(w.ex,"sm")}</div><p class="extr">${esc(w.extr)}</p>`;
+const tipHTML=w=>`<div class="tip"><b>Akılda kalıcı tüyo</b><p>${esc(w.tip)}</p></div>`;
+const spk=(t,c)=>`<button class="say ${c||""}" data-act="say" data-t="${esc(t)}" aria-label="Dinle">${ICON.spk}</button>`;
+
+/* ===================== STATE ===================== */
+const KEY="oprisk-en-v1";
+let S;
+const fresh=()=>({v:2,xp:0,days:{},done:{},srs:{},seen:{},goal:30,daily:5,level:"orta",setup:false,drafts:{},read:{},wd:{}});
+S=fresh();
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(fresh(),o);
+  if(!o.v){const nd={};Object.keys(S.done).forEach(k=>{const [u,l]=k.split("-").map(Number);if(l>=2)nd[u+"-"+(l-1)]=true});S.done=nd;Object.keys(S.srs).forEach(en=>{if(!S.seen[en])S.seen[en]="2000-01-01"});S.setup=Object.keys(S.seen).length>0;S.v=2}}}catch(e){}
+const localSave=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{S.ts=Date.now();localSave();schedulePush()};
+/* bulut senkronu: Netlify'da /api/progress, Claude'da hesap bazlı kayıt */
+let syncPush=null,syncT=null,syncBusy=false,syncAgain=false,SYNCMSG="";
+function syncState(t){SYNCMSG=t;const el=document.getElementById("sync");if(el)el.textContent=t}
+function schedulePush(){if(!syncPush)return;clearTimeout(syncT);syncT=setTimeout(flush,1200)}
+async function flush(){if(!syncPush)return;clearTimeout(syncT);syncT=null;if(syncBusy){syncAgain=true;return}syncBusy=true;
+  try{await syncPush(JSON.stringify(S));syncState("İlerlemen buluta kaydedildi.")}catch(e){syncState("Bulut kaydı şu an yapılamadı; bu cihazda saklandı, tekrar denenecek.")}
+  syncBusy=false;if(syncAgain){syncAgain=false;flush()}}
+function adopt(d){if(d&&typeof d==="object"&&d.days&&d.ts&&(!S.ts||d.ts>S.ts)){S=Object.assign(fresh(),d);localSave();try{if(!MODE)render()}catch(e){}return true}return false}
+async function initSync(tries){
+  try{const r=await fetch("/api/progress",{cache:"no-store",credentials:"same-origin"});const ct=r.headers.get("content-type")||"";
+    if(r.ok&&ct.includes("application/json")){const d=await r.json();
+      syncPush=async body=>{const x=await fetch("/api/progress",{method:"PUT",headers:{"content-type":"application/json"},body,credentials:"same-origin",keepalive:body.length<60000});if(!x.ok)throw new Error("HTTP "+x.status)};
+      if(!adopt(d)&&(d?(S.ts||0)>(d.ts||0):(S.xp>0||Object.keys(S.seen).length>0)))flush();syncState("Buluta bağlı: ilerlemen tüm cihazlarında aynı.");return}}catch(e){}
+  try{if(!window.claude||typeof window.claude.use!=="function"){if((tries||0)<6)setTimeout(()=>initSync((tries||0)+1),500);return}
+    const db=await window.claude.use("db"),user=await window.claude.use("user");if(!db||!user)return;const id=await user.id();if(!id)return;
+    const ref=db.collection("data/users/"+id).doc("progress");const snap=await ref.get();let d=null;
+    if(snap.exists){try{d=JSON.parse(snap.data().json)}catch(e){}}
+    syncPush=async body=>{await ref.set({json:body,ts:S.ts||Date.now()})};
+    if(!adopt(d)&&(d?(S.ts||0)>(d.ts||0):(S.xp>0||Object.keys(S.seen).length>0)))flush();syncState("Hesabına bağlı: ilerlemen Claude hesabında saklanıyor.")}catch(e){}
+}
+addEventListener("pagehide",()=>{if(syncT)flush()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&syncT)flush()});
+const addXP=n=>{S.xp+=n;const t=today();S.days[t]=(S.days[t]||0)+n;save()};
+const streak=()=>{let d=today();if(!S.days[d])d=addDays(d,-1);let n=0;while(S.days[d]){n++;d=addDays(d,-1)}return n};
+
+const W=[];U.forEach((u,ui)=>{u.v=u.v.map((v,i)=>({en:v[0],tr:v[1],def:v[2],ex:v[3],trd:X[ui][i][0],tip:X[ui][i][1],pr:P[ui][i][0],extr:P[ui][i][1],u:ui}));W.push(...u.v)});
+const byEn={};W.forEach(w=>byEn[w.en]=w);
+const PH=[];U.forEach(u=>PH.push(...u.ph));
+
+/* spaced repetition */
+const IV=[0,1,2,4,8,16,32];
+const learn=en=>{if(!S.srs[en])S.srs[en]={b:1,d:addDays(today(),1)}};
+const dueList=()=>Object.keys(S.srs).filter(k=>byEn[k]&&S.srs[k].d<=today());
+function grade(en,g){const c=S.srs[en]||{b:1};if(g===0){c.b=1;c.d=today()}else if(g===1){c.b=Math.max(1,c.b);c.d=addDays(today(),Math.max(1,Math.ceil(IV[c.b]/2)))}else{c.b=Math.min(6,c.b+1);c.d=addDays(today(),IV[c.b])}S.srs[en]=c;save()}
+
+/* speech */
+const canSpeak="speechSynthesis" in window;let voice=null;
+const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}};
+if(canSpeak){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+function say(t,rate){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";if(voice)u.voice=voice;u.rate=rate||.92;speechSynthesis.speak(u)}catch(e){}}
+
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
+
+/* ===================== LESSON BUILDING ===================== */
+const LN=["Kelimeler","Okuma","Kalıplar","Ünite testi"];
+const LD=["","Makale ve sorular","Gramer ve cümle kurma","Karışık sorular"];
+const DAILY=[[3,"Hafif · ~5 dk"],[5,"Dengeli · ~8 dk"],[8,"Yoğun · ~12 dk"],[10,"Maraton · ~15 dk"]];
+const LEVELS=[["kolay","Kolay","Çoktan seçmeli ağırlıklı, yazma yok, bol Türkçe destek"],["orta","Orta","Seçme, dinleme, boşluk doldurma ve biraz yazma"],["zor","Zor","Her terimi yazarsın, ipucu yok, cümlelerde çeldirici kelimeler (+3 XP)"]];
+const lvName=()=>LEVELS.find(x=>x[0]===S.level)[1];
+const lk=(u,l)=>u+"-"+l;
+const wordsSeen=ui=>U[ui].v.filter(w=>S.seen[w.en]).length;
+const stepDone=(u,l)=>l===0?wordsSeen(u)===U[u].v.length:!!S.done[lk(u,l)];
+const unlocked=(u,l)=>(u===0&&l===0)||(l>0?stepDone(u,l-1):stepDone(u-1,3));
+function nextLesson(){for(let u=0;u<U.length;u++)for(let l=0;l<4;l++)if(!stepDone(u,l))return[u,l];return null}
+const newToday=()=>Object.values(S.seen).filter(d=>d===today()).length;
+const stepsDone=()=>U.reduce((a,_,u)=>a+[0,1,2,3].filter(l=>stepDone(u,l)).length,0);
+function vocabWords(ui){const un=U[ui].v.filter(w=>!S.seen[w.en]);if(!un.length)return shuf(U[ui].v).slice(0,5);const rem=S.daily-newToday();return un.slice(0,rem>0?rem:S.daily)}
+
+function distract(w,f,n){n=n||3;const a=shuf(W.filter(x=>x.en!==w.en&&x.u===w.u)),b=shuf(W.filter(x=>x.u!==w.u));const out=[];for(const x of a.concat(b)){if(!out.includes(x[f])&&x[f]!==w[f])out.push(x[f]);if(out.length===n)break}return out}
+const mc=(o)=>Object.assign({k:"mc",opts:shuf([o.answer,...o.wrong])},o);
+function gapText(w){for(const t of [w.en,main(w.en)]){const re=new RegExp("\\b"+escRe(t)+"(?![\\w])","i");if(re.test(w.ex))return w.ex.replace(re,"_____")}return null}
+const Q={
+intro:w=>({k:"intro",w}),
+mcTr:w=>mc({prompt:"Bu terim ne demek?",sub:w.en,say:w.en,answer:w.tr,wrong:distract(w,"tr"),w}),
+mcEn:w=>mc({prompt:"İngilizcesi hangisi?",sub:w.tr,answer:w.en,wrong:distract(w,"en"),w,sayAns:true}),
+mcDef:w=>mc({prompt:"Tanıma uyan terimi seç",sub:w.def,answer:w.en,wrong:distract(w,"en"),w}),
+gap:w=>{const g=gapText(w);return g?mc({prompt:"Boşluğu doldur",sub:g,answer:w.en,wrong:distract(w,"en"),full:w.ex,fullTr:w.extr,hintTr:S.level==="kolay"?w.extr:"",w}):Q.mcDef(w)},
+listen:w=>canSpeak?mc({prompt:"Duyduğun terimi seç",listen:w.en,answer:w.en,wrong:distract(w,"en"),w}):Q.mcTr(w),
+type:w=>({k:"type",w}),
+match:ws=>({k:"match",pairs:ws.map(w=>[w.en,w.tr])}),
+order:(p,extra)=>{const own=p[0].split(" ");const ex=extra?shuf(PH.filter(x=>x!==p).flatMap(x=>x[0].split(" "))).filter(t=>!own.includes(t)).slice(0,2):[];return {k:"order",tr:p[1],answer:p[0],tokens:shuf(own.concat(ex)),extra:ex.length}},
+phr:p=>mc({prompt:"Doğru çeviriyi seç",sub:p[1],answer:p[0],wrong:shuf(PH.filter(x=>x!==p)).slice(0,2).map(x=>x[0]),sayAns:true}),
+plisten:p=>mc({prompt:"Duyduğun cümleyi seç",listen:p[0],answer:p[0],wrong:shuf(PH.filter(x=>x!==p)).slice(0,2).map(x=>x[0])}),
+read:ui=>({k:"read",ui}),
+gram:ui=>({k:"gram",ui}),
+rq:x=>mc({prompt:"Okuduğunu anladın mı?",sub:x[0],answer:x[1][x[2]],wrong:x[1].filter((_,i)=>i!==x[2])})
+};
+function vocabQs(ws){const lv=S.level;let q=[];
+  ws.forEach(w=>q.push(Q.intro(w),lv==="zor"?Q.mcDef(w):Q.mcTr(w)));
+  let mid;
+  if(lv==="kolay")mid=ws.map(w=>Q.mcEn(w));
+  else if(lv==="orta")mid=shuf(ws).slice(0,Math.max(Math.min(3,ws.length),Math.ceil(ws.length*.6))).map((w,i)=>[Q.gap,Q.listen,Q.mcDef][i%3](w));
+  else mid=ws.map((w,i)=>[Q.gap,Q.listen][i%2](w));
+  if(ws.length>=3)mid.push(Q.match(shuf(ws).slice(0,Math.min(5,ws.length))));
+  q.push(...shuf(mid));
+  const nt=lv==="kolay"?0:lv==="orta"?Math.min(2,ws.length):ws.length;
+  shuf(ws).slice(0,nt).forEach(w=>q.push(Q.type(w)));return q}
+function build(ui,li){
+  const u=U[ui],lv=S.level;let q=[];
+  if(li===1){q.push(Q.read(ui));u.a.q.forEach(x=>q.push(Q.rq(x)));const ws=shuf(u.v);
+    if(lv==="kolay")ws.slice(0,3).forEach(w=>q.push(Q.mcTr(w)));else if(lv==="orta")ws.slice(0,3).forEach(w=>q.push(Q.gap(w)));else{ws.slice(0,2).forEach(w=>q.push(Q.gap(w)));ws.slice(2,4).forEach(w=>q.push(Q.type(w)))}}
+  else if(li===2){q.push(Q.gram(ui));
+    if(lv==="kolay"){u.ph.slice(0,3).forEach(p=>q.push(Q.order(p)));u.ph.forEach(p=>q.push(Q.phr(p)))}
+    else if(lv==="orta"){u.ph.forEach(p=>q.push(Q.order(p)));shuf(u.ph).slice(0,3).forEach(p=>q.push(Q.phr(p)));if(canSpeak)shuf(u.ph).slice(0,2).forEach(p=>q.push(Q.plisten(p)))}
+    else{u.ph.forEach(p=>q.push(Q.order(p,true)));if(canSpeak)shuf(u.ph).slice(0,3).forEach(p=>q.push(Q.plisten(p)))}}
+  else{const ws=shuf(u.v),ph=shuf(u.ph);
+    if(lv==="kolay"){[Q.mcTr,Q.mcTr,Q.mcTr,Q.mcEn,Q.mcEn,Q.gap,Q.gap].forEach((f,i)=>q.push(f(ws[i])));q.push(Q.match(ws.slice(6,10)),Q.phr(ph[0]),Q.phr(ph[1]))}
+    else if(lv==="orta"){[Q.mcTr,Q.gap,Q.mcDef,Q.listen,Q.gap,Q.mcDef].forEach((f,i)=>q.push(f(ws[i])));q.push(Q.match(ws.slice(6,10)),Q.type(ws[6]),Q.type(ws[7]),Q.order(ph[0]),Q.order(ph[1]))}
+    else{[Q.gap,Q.gap,Q.listen,Q.listen,Q.mcDef,Q.mcDef].forEach((f,i)=>q.push(f(ws[i])));ws.slice(6,10).forEach(w=>q.push(Q.type(w)));q.push(Q.order(ph[0],true),Q.order(ph[1],true))}
+    q.push(Q.rq(pick(u.a.q)));q=shuf(q)}
+  return q;
+}
+function buildPractice(){
+  let pool=Object.keys(S.srs).map(k=>byEn[k]).filter(Boolean);
+  if(pool.length<4)pool=U[0].v.slice();
+  const ws=shuf(pool).slice(0,8),mk=[Q.mcTr,Q.gap,Q.listen,Q.type,Q.mcDef,Q.gap,Q.type,Q.mcTr];
+  const q=ws.map((w,i)=>mk[i](w));if(ws.length>=4)q.push(Q.match(ws.slice(0,4)));return shuf(q);
+}
+
+/* answer checking */
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[-_/]/g," ").replace(/[^a-z0-9' ğüşıöç]/g,"").replace(/is(e|ed|es|ing|ation)\b/g,"iz$1").replace(/\s+/g," ").trim();
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function typeOk(inp,en){const a=norm(inp);let best=0;for(const t of [en,main(en),alt(en)].filter(Boolean).map(norm)){if(a===t)return 2;const tol=t.length>=12?2:t.length>=5?1:0;if(lev(a,t)<=tol)best=1}return best}
+
+/* ===================== OVERLAY: LESSON ===================== */
+let MODE=null,L=null,R=null;
+const ov=$("#ov"),qb=$("#qb"),qf=$("#qf");
+function openOv(m){MODE=m;ov.hidden=false;document.body.classList.add("lock")}
+function closeOv(){try{if(G)clearInterval(G.tm)}catch(e){}G=null;MODE=null;L=null;R=null;ov.hidden=true;document.body.classList.remove("lock");try{speechSynthesis.cancel()}catch(e){}render()}
+function foot(html,cls){qf.className=cls||"";qf.firstElementChild.innerHTML=html}
+const bar=p=>$("#bar").style.width=Math.max(0,Math.min(100,p*100))+"%";
+const graded=q=>!["intro","read","gram"].includes(q.k);
+
+function start(ui,li,custom){L={ui,li,custom:!!custom,i:0,n:0,first:0};if(custom)L.q=buildPractice();else if(li===0){L.ws=vocabWords(ui);L.q=vocabQs(L.ws)}else L.q=build(ui,li);openOv("lesson");renderQ()}
+
+function articleHTML(ui,withSay){const a=U[ui].a;return `<div class="article"><p class="kick">Ünite ${ui+1} · Okuma</p><h2>${esc(a.t)}</h2>${a.p.map(p=>`<div class="para"><p>${gloss(p,ui)}</p>${withSay?spk(p,"sm"):""}</div>`).join("")}<p class="mute small">Altı noktalı terimlere dokun: Türkçe karşılığı ve tanımı açılır.</p></div>`}
+function gloss(text,ui){
+  let t=esc(text);const keep=[];
+  const terms=[];U[ui].v.forEach(v=>{terms.push([main(v.en),v.en]);if(alt(v.en))terms.push([alt(v.en),v.en])});
+  terms.sort((a,b)=>b[0].length-a[0].length).forEach(([m,en])=>{
+    const re=new RegExp("\\b("+escRe(esc(m))+")(s?)(?![\\w])","gi");
+    t=t.replace(re,(all)=>{keep.push([en,all]);return "\u0001"+(keep.length-1)+"\u0002"})});
+  return t.replace(/\u0001(\d+)\u0002/g,(_,i)=>`<button class="gl" data-act="gl" data-en="${esc(keep[i][0])}">${keep[i][1]}</button>`);
+}
+
+function renderQ(){
+  const q=L.q[L.i];Object.assign(L,{sel:null,built:[],mErr:0,mDone:new Set(),mL:null,answered:false});
+  bar(L.i/L.q.length);let h="";
+  if(q.k==="intro"){const w=q.w;h=`<p class="kick">Yeni terim</p><div class="term"><h2>${esc(w.en)}</h2>${spk(w.en)}</div>${prHTML(w)}<p class="tr">${esc(w.tr)}</p><p class="def">${esc(w.trd)}</p><p class="def mute"><span lang="en">${esc(w.def)}</span></p>${exHTML(w)}${tipHTML(w)}<p class="mute small">Okunuşta büyük harfli hece vurguludur.</p>`;setTimeout(()=>say(w.en),200)}
+  else if(q.k==="read")h=articleHTML(q.ui,true);
+  else if(q.k==="gram"){const g=U[q.ui].g;h=`<div class="gram"><p class="kick">Dil odağı</p><h2>${esc(g.t)}</h2><p>${esc(g.n)}</p><ul>${g.ex.map(x=>`<li>${spk(x,"sm")}<span>${esc(x)}</span></li>`).join("")}</ul><p class="mute small">Ardından bu ünitenin kalıp cümlelerini kelime kelime kuracaksın.</p></div>`}
+  else if(q.k==="mc"){h=`<p class="kick">${esc(q.prompt)}</p>`+(q.listen?`<button class="big-say" data-act="say" data-t="${esc(q.listen)}">${ICON.spk} Tekrar dinle</button>`:"")+(q.sub?`<div class="term"><p class="qsub">${esc(q.sub)}</p>${q.say?spk(q.say):""}</div>`:"")+(q.hintTr?`<p class="extr" style="margin-top:-10px">${esc(q.hintTr)}</p>`:"")+`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-act="opt" data-i="${i}"><span class="n">${i+1}</span><span>${esc(o)}</span></button>`).join("")}</div>`;if(q.listen)setTimeout(()=>say(q.listen),250)}
+  else if(q.k==="type"){h=`<p class="kick">İngilizcesini yaz</p><p class="qsub">${esc(q.w.tr)}</p><p class="hint">${esc(q.w.def)}</p><input type="text" id="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="İngilizce terim…" aria-label="Cevabın">${S.level==="zor"?"":`<p class="mute small">İpucu: “${esc(main(q.w.en)[0])}” ile başlıyor, ${main(q.w.en).split(" ").length} kelime.</p>`}`}
+  else if(q.k==="match"){const a=shuf(q.pairs.map((_,i)=>i)),b=shuf(q.pairs.map((_,i)=>i));h=`<p class="kick">Eşleştir</p><p class="qsub">Her terimi Türkçe karşılığıyla eşleştir</p><div class="match"><div>${a.map(i=>`<button class="opt m" data-act="ml" data-i="${i}">${esc(q.pairs[i][0])}</button>`).join("")}</div><div>${b.map(i=>`<button class="opt m" data-act="mr" data-i="${i}">${esc(q.pairs[i][1])}</button>`).join("")}</div></div>`}
+  else if(q.k==="order")h=`<p class="kick">Cümleyi kur${q.extra?" · fazladan kelimeler var":""}</p><p class="qsub">${esc(q.tr)}</p><div class="built" id="built"></div><div class="bank" id="bank"></div>`;
+  qb.innerHTML=h;qb.scrollTop=0;
+  if(!graded(q))foot(`<button class="btn wide" data-act="next">Devam</button>`);
+  else if(q.k==="match")foot(`<p class="mute" style="margin:6px 0;text-align:center">Eşleştirdikçe ilerle</p>`);
+  else foot(`<button class="btn wide" id="ck" data-act="check" disabled>Kontrol et</button>`);
+  if(q.k==="order")drawOrder();
+  if(q.k==="type"){const t=$("#ti");t.addEventListener("input",()=>setCk(t.value.trim().length>0));setTimeout(()=>t.focus(),50)}
+}
+const setCk=on=>{const b=$("#ck");if(b)b.disabled=!on};
+function drawOrder(){const q=L.q[L.i];
+  $("#built").innerHTML=L.built.map((ti,p)=>`<button class="chip" data-act="unt" data-i="${p}">${esc(q.tokens[ti])}</button>`).join("")||`<span class="ph">Aşağıdaki kelimelere sırayla dokun</span>`;
+  $("#bank").innerHTML=q.tokens.map((t,i)=>{const u=L.built.includes(i);return `<button class="chip ${u?"used":""}" data-act="tok" data-i="${i}" ${u?"disabled":""}>${esc(t)}</button>`}).join("");
+  setCk(L.built.length>0)}
+
+const PRAISE=["Harika!","Aynen böyle.","Çok iyi!","Doğru!","Tam isabet."];
+function check(){
+  if(!L||L.answered)return;const q=L.q[L.i];let ok=false,msg="";
+  if(q.k==="mc"){if(L.sel==null)return;ok=q.opts[L.sel]===q.answer;
+    qb.querySelectorAll(".opt").forEach((b,i)=>{b.disabled=true;if(q.opts[i]===q.answer)b.classList.add("right");else if(i===L.sel)b.classList.add("wrong")})}
+  else if(q.k==="type"){const v=$("#ti").value;if(!v.trim())return;const r=typeOk(v,q.w.en);ok=r>0;if(r===1)msg="Küçük bir yazım farkı var: ";$("#ti").disabled=true}
+  else if(q.k==="order"){if(!L.built.length)return;ok=L.built.map(i=>q.tokens[i]).join(" ")===q.answer}
+  else if(q.k==="match")ok=L.mErr<=1;
+  L.answered=true;
+  if(!q.retry){L.n++;if(ok)L.first++}
+  if(!ok)L.q.push(Object.assign({},q,{retry:true,opts:q.opts?shuf(q.opts):undefined,tokens:q.tokens?shuf(q.tokens):undefined}));
+  const ans=q.k==="type"?q.w.en:q.k==="match"?"":q.answer;
+  const enAns=q.k==="mc"&&q.w&&q.answer===q.w.tr?q.w.en:(q.k==="mc"&&q.answer===q.sub?null:ans);
+  let body="";
+  if(ok){body=msg?`<p>${msg}<b>${esc(ans)}</b></p>`:(q.full?`<p>${esc(q.full)}</p><p class="small">${esc(q.fullTr||"")}</p>`:q.k==="match"?`<p>${L.mErr?"Bir hatayla tamamladın.":"Hatasız eşleştirdin."}</p>`:"")}
+  else body=q.k==="match"?`<p>Bu set sonra tekrar gelecek.</p>`:`<p>Doğru cevap: <b>${esc(ans)}</b></p>${q.full?`<p class="small">${esc(q.full)}<br>${esc(q.fullTr||"")}</p>`:""}${q.w&&q.w.tip?`<p class="small"><b>Tüyo:</b> ${esc(q.w.tip)}</p>`:""}`;
+  const sayT=q.full||(q.k==="order"||q.sayAns||q.listen?q.answer:(q.w?q.w.en:enAns));
+  foot(`<div class="fb"><div><strong>${ok?pick(PRAISE):(q.k==="match"?"Birkaç hata oldu":"Tam değil")}</strong>${body}</div><div class="row">${sayT?spk(sayT):""}<button class="btn" data-act="next">Devam</button></div></div>`,ok?"ok":"bad");
+  if(ok&&sayT&&(q.k==="order"||q.full))say(sayT);
+}
+function next(){if(!L)return;const q=L.q[L.i];if(graded(q)&&!L.answered)return;L.i++;if(L.i>=L.q.length)finish();else renderQ()}
+function finish(){
+  const acc=L.n?Math.round(L.first/L.n*100):100;let xp=L.custom?8:10+(acc===100?5:0)+(S.level==="zor"?3:0);
+  if(!L.custom){if(L.li===0)L.ws.forEach(w=>{if(!S.seen[w.en])S.seen[w.en]=today();learn(w.en)});else S.done[lk(L.ui,L.li)]=true;if(L.li===3)U[L.ui].v.forEach(w=>learn(w.en))}
+  const before=S.days[today()]||0;addXP(xp);const after=S.days[today()];
+  bar(1);
+  const goalMsg=before<S.goal&&after>=S.goal?"Günlük hedefini tamamladın. Yarın görüşmek üzere!":after<S.goal?`Günlük hedefe ${S.goal-after} XP kaldı.`:"Günlük hedefin zaten tamam — fazlası kâr.";
+  const unitDone=!L.custom&&L.li===3;
+  qb.innerHTML=`<div class="done-s"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="var(--teal)"/><circle cx="60" cy="60" r="42" fill="none" stroke="#E3906B" stroke-width="6" stroke-dasharray="6 7"/><path d="M40 62l13 13 28-30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>${unitDone?"Ünite tamamlandı":L.custom?"Pratik tamamlandı":"Ders tamamlandı"}</h2><p class="mute">${esc(goalMsg)}</p><div class="tiles"><div class="tile"><b>+${xp}</b><span>XP</span></div><div class="tile"><b>%${acc}</b><span>ilk denemede doğru</span></div><div class="tile"><b>${streak()}</b><span>gün seri</span></div></div>${L.li===0&&!L.custom?`<p>${L.ws.length} terim tekrar listene eklendi; yarından itibaren aralıklı tekrar ile karşına çıkacak. Bugünkü yeni terimler: ${newToday()}/${S.daily}.</p>`:""}</div>`;
+  foot(`<button class="btn wide terra" data-act="close">Bitir</button>`);L=null;MODE="done";
+}
+
+/* ===================== OVERLAY: REVIEW ===================== */
+function startReview(){const d=shuf(dueList());if(!d.length){toast("Bugün vadesi gelen kart yok.");return}R={list:d,i:0,n:0,again:{}};openOv("review");renderCard()}
+function renderCard(){const w=byEn[R.list[R.i]];bar(R.i/R.list.length);R.shown=false;
+  qb.innerHTML=`<div class="flash"><p class="kick">Tekrar · ${R.list.length-R.i} kart kaldı</p><h2>${esc(w.en)}</h2><p>${spk(w.en)}</p>${prHTML(w)}<p class="mute">Anlamını ve bir örnek cümleyi aklından söyle, sonra kontrol et.</p></div><div id="back"></div>`;
+  foot(`<button class="btn wide" data-act="reveal">Cevabı göster</button>`);setTimeout(()=>say(w.en),200)}
+function reveal(){const w=byEn[R.list[R.i]];R.shown=true;$("#back").innerHTML=`<div class="back"><p class="tr">${esc(w.tr)}</p><p class="def">${esc(w.trd)}</p><p class="def mute">${esc(w.def)}</p>${exHTML(w)}${tipHTML(w)}</div>`;
+  foot(`<div class="grades"><button class="btn" style="background:var(--bad)" data-act="grade" data-g="0">Bilmedim</button><button class="btn ghost" data-act="grade" data-g="1">Zor</button><button class="btn" style="background:var(--ok)" data-act="grade" data-g="2">Bildim</button></div>`)}
+function gradeCard(g){const en=R.list[R.i];grade(en,g);R.n++;if(g===0&&(R.again[en]||0)<2){R.again[en]=(R.again[en]||0)+1;R.list.push(en)}R.i++;
+  if(R.i>=R.list.length){const xp=Math.max(3,Math.min(15,R.n));addXP(xp);bar(1);qb.innerHTML=`<div class="done-s"><h2>Tekrar bitti</h2><div class="tiles"><div class="tile"><b>${R.n}</b><span>kart</span></div><div class="tile"><b>+${xp}</b><span>XP</span></div><div class="tile"><b>${streak()}</b><span>gün seri</span></div></div><p class="mute">Bildiğin kartlar daha uzun aralıkla, bilmediklerin yarın tekrar gelecek.</p></div>`;foot(`<button class="btn wide terra" data-act="close">Bitir</button>`);MODE="done"}
+  else renderCard()}
+
+/* ===================== OVERLAY: READER ===================== */
+function openReader(ui){openOv("reader");bar(1);qb.innerHTML=articleHTML(ui,true)+`<div class="card">${writeBox(ui)}</div>`;
+  foot(`<div class="row" style="justify-content:space-between"><button class="btn ghost" data-act="sayall" data-u="${ui}">${"Tümünü dinle"}</button><button class="btn" data-act="readdone" data-u="${ui}">${S.read[ui]===today()?"Bugün okundu ✓":"Okudum (+5 XP)"}</button></div>`)}
+
+/* ===================== WRITING ===================== */
+function writeBox(ui){const w=U[ui].w;return `<div class="wbox" data-u="${ui}"><p class="kick">Yazma görevi · Ünite ${ui+1}</p><p>${esc(w.task)}</p><p class="small mute">Kullanmaya çalış:</p><div class="kws">${w.kw.map(k=>`<span class="kw" data-kw="${esc(k)}">${esc(k)}</span>`).join("")}</div><p></p><textarea data-u="${ui}" placeholder="İngilizce yaz… (en az 25 kelime)">${esc(S.drafts[ui]||"")}</textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="wcheck">Kontrol et</button><button class="btn ghost" data-act="wmodel">Örnek cevap</button></div><div class="wres" aria-live="polite"></div><div class="model" hidden><div class="spread"><span class="kick" style="margin:0">Örnek cevap</span>${spk(w.model)}</div><p style="margin:8px 0 0">${esc(w.model).replace(/\n/g,"<br>")}</p><p class="mute small">Rakamlar ve isimler örnek amaçlıdır.</p></div></div>`}
+function wcheck(box){const ui=+box.dataset.u,txt=box.querySelector("textarea").value,low=txt.toLowerCase();let hits=0;
+  box.querySelectorAll(".kw").forEach(k=>{const kw=k.dataset.kw.toLowerCase(),stem=kw.length>6?kw.slice(0,-2):kw;const h=low.includes(stem);k.classList.toggle("hit",h);if(h)hits++});
+  const wc=(txt.trim().match(/\S+/g)||[]).length,key=today()+"-"+ui;let m=`${hits}/${U[ui].w.kw.length} hedef terim · ${wc} kelime. `;
+  if(wc<25)m+="Biraz daha uzat: en az 25 kelime hedefle.";
+  else if(!S.wd[key]){S.wd[key]=1;addXP(5);m+="+5 XP kazandın. Şimdi örnek cevapla karşılaştır.";render(true)}
+  else m+="Bugünkü yazma XP’si alındı; örnek cevapla karşılaştır.";
+  box.querySelector(".wres").textContent=m}
+
+/* ===================== VIEWS ===================== */
+const VIEWS=[["today","Bugün"],["path","Dersler"],["games","Oyunlar"],["review","Tekrar"],["library","Okuma"],["words","Sözlük"]];
+const view=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)?h:"today"};
+function render(keepScroll){
+  const v=view();
+  $("#nav").innerHTML=VIEWS.map(([k,l])=>`<button class="${k===v?"on":""}" data-act="go" data-v="${k}" aria-label="${l}">${ICON[k]}<span>${l}</span></button>`).join("");
+  if(keepScroll&&v==="today"){updateHero();return}
+  $("#app").innerHTML=({today:vToday,path:vPath,games:vGames,review:vReview,library:vLib,words:vWords})[v]();
+  if(!keepScroll)window.scrollTo(0,0);
+}
+function heroHTML(){
+  const t=S.days[today()]||0,p=Math.min(1,t/S.goal),C=2*Math.PI*48;
+  const wk=[...Array(7)].map((_,i)=>{const d=addDays(today(),i-6);const [y,m,dd]=d.split("-").map(Number);const x=S.days[d]||0;
+    return `<div>${new Date(y,m-1,dd).toLocaleDateString("tr-TR",{weekday:"short"})}<i class="${x>=S.goal?"full":x>0?"half":""}"></i></div>`}).join("");
+  return `<div class="hero"><div class="ring" aria-label="Günlük hedef ${t}/${S.goal} XP"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="48" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="10"/><circle cx="55" cy="55" r="48" fill="none" stroke="#E3906B" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg><b>${t}<small>/ ${S.goal} XP</small></b></div>
+  <div class="stats"><div class="stat"><b>${ICON.flame} ${streak()}</b><span>gün seri</span></div><div class="stat"><b>${S.xp}</b><span>toplam XP</span></div><div class="stat"><b>${Object.keys(S.seen).length}/${W.length}</b><span>öğrenilen terim</span></div><div class="stat"><b>${stepsDone()}/${U.length*4}</b><span>adım</span></div></div></div><div class="week">${wk}</div>`}
+function updateHero(){const h=$("#hero");if(h)h.innerHTML=heroHTML()}
+function prefsHTML(){return `<p class="kick" style="margin-top:8px">Günde kaç yeni terim?</p><div class="seg">${DAILY.map(([n,l])=>`<button class="segb ${S.daily===n?"on":""}" data-act="daily" data-n="${n}" aria-pressed="${S.daily===n}"><b>${n} terim</b><span>${l}</span></button>`).join("")}</div>
+  <p class="kick">Zorluk seviyesi</p><div class="seg">${LEVELS.map(([k,n,d])=>`<button class="segb ${S.level===k?"on":""}" data-act="level" data-k="${k}" aria-pressed="${S.level===k}"><b>${n}</b><span>${d}</span></button>`).join("")}</div>`}
+function card1(nl){
+  const set=`<button class="btn ghost" data-act="opensettings">Tempo: ${S.daily} terim · ${lvName()}</button>`;
+  if(!nl)return `<p class="kick">1 · Sıradaki ders</p><h3>Tüm üniteler tamamlandı</h3><p class="mute">Kalıcılık için her gün tekrar, okuma ve yazma ile devam et.</p><button class="btn wide" data-act="prac">Karışık pratik</button>`;
+  const [u,l]=nl;
+  if(l===0){const nt=newToday(),rem=Math.max(0,S.daily-nt),un=U[u].v.length-wordsSeen(u),n=Math.min(rem||S.daily,un);
+    return `<p class="kick">1 · Yeni terimler</p><h3>${rem?`Bugün ${n} yeni terim`:"Bugünkü terim hedefin tamam"}</h3><p class="mute">Ünite ${u+1}: ${esc(U[u].t)} · bugün ${nt}/${S.daily} öğrenildi</p><div class="bars"><i><b style="width:${Math.min(100,nt/S.daily*100)}%"></b></i></div><div class="row" style="margin-top:14px"><button class="btn ${rem?"terra":"ghost"}" data-act="start" data-u="${u}" data-l="0">${rem?"Derse başla":`Ekstra ${n} terim`}</button>${set}</div>`}
+  return `<p class="kick">1 · Sıradaki ders</p><h3>${esc(LN[l])} — ${esc(U[u].t)}</h3><p class="mute">Ünite ${u+1} · ${esc(LD[l])} · ${lvName()} seviye</p><div class="row"><button class="btn terra" data-act="start" data-u="${u}" data-l="${l}">Derse başla</button>${set}</div>`}
+function rerenderToday(){const y=window.scrollY,open=$("#set")&&$("#set").open;$("#app").innerHTML=vToday();if(open)$("#set").open=true;window.scrollTo(0,y)}
+function vToday(){
+  const nl=nextLesson(),due=dueList().length,wod=W[dayNo()%W.length];
+  const cur=nl?nl[0]:U.length-1,wu=dayNo()%(cur+1);
+  const date=new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
+  return `<header class="band"><div class="wrap"><p class="kick">${esc(date)}</p><h1>İyi çalışmalar, İlyas</h1><div id="hero">${heroHTML()}</div></div></header>
+  <main class="wrap">
+  ${S.setup?"":`<div class="card" id="setup"><p class="kick">Başlamadan önce</p><h3>Temponu ve seviyeni sen seç</h3><p class="mute">İstediğin zaman Ayarlar’dan değiştirebilirsin.</p>${prefsHTML()}<button class="btn terra wide" data-act="setupdone">Kaydet ve başla</button></div>`}
+  <h2 class="sec">Bugünün planı</h2>
+  <div class="card">${card1(nl)}</div>
+  <div class="card"><p class="kick">2 · Aralıklı tekrar</p><div class="spread"><div><h3>${due?`${due} kart seni bekliyor`:"Bugünlük tekrar yok"}</h3><p class="mute" style="margin:0">${due?"Unutmadan hemen önce tekrar etmek kalıcılığı artırır.":"Yeni dersler bitirdikçe terimler buraya düşer."}</p></div></div><div class="row" style="margin-top:12px">${due?`<button class="btn" data-act="rev">Tekrara başla</button>`:""}<button class="btn ghost" data-act="prac">Hızlı pratik</button></div></div>
+  <div class="card wod"><p class="kick">3 · Günün terimi</p><div class="term"><h2>${esc(wod.en)}</h2>${spk(wod.en)}</div>${prHTML(wod)}<p class="tr">${esc(wod.tr)}</p><p class="def">${esc(wod.trd)}</p>${exHTML(wod)}${tipHTML(wod)}${S.srs[wod.en]?`<p class="tick">Tekrar listende</p>`:`<button class="btn ghost" data-act="add" data-en="${esc(wod.en)}">Tekrar listeme ekle</button>`}</div>
+  <div class="card"><p class="kick">4 · Günün okuması</p><h3>${esc(U[wu].a.t)}</h3><p class="mute">Ünite ${wu+1} · ${Math.ceil(U[wu].a.p.join(" ").split(" ").length/170)} dk · sesli okuma ve sözlük destekli</p><button class="btn ghost" data-act="readx" data-u="${wu}">Makaleyi aç</button></div>
+  <div class="card">${writeBox(wu).replace('Yazma görevi','5 · Yazma görevi')}</div>
+  <details class="card" id="set"><summary>Ayarlar ve yedek</summary>
+  ${prefsHTML()}
+  <p class="kick">Günlük XP hedefi</p><div class="row goalrow">${[20,30,50,80].map(g=>`<button class="btn ${S.goal===g?"on":"ghost"}" data-act="goal" data-g="${g}">${g} XP</button>`).join("")}</div>
+  <p class="small mute">20 XP ≈ 1 ders (5–7 dk) · 50 XP ≈ 3 ders + tekrar.</p>
+  <p class="kick" style="margin-top:16px">Kayıt durumu</p><p class="small" id="sync" style="font-weight:600;color:var(--teal)">${esc(SYNCMSG||"Bu cihazda kaydediliyor.")}</p>
+  <p class="kick" style="margin-top:16px">İlerleme yedeği</p><p class="small mute">Elle taşımak istersen kodu kopyalayıp diğer cihazda “Geri yükle”ye yapıştırabilirsin.</p>
+  <div class="row"><button class="btn ghost" data-act="bcopy">Yedek kodunu kopyala</button></div>
+  <textarea id="bk" placeholder="Yedek kodunu buraya yapıştır" style="min-height:80px;margin-top:10px"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn ghost" data-act="brest">Geri yükle</button><button class="btn ghost" data-act="reset" id="rst">İlerlemeyi sıfırla</button><a class="btn ghost" href="/logout" style="display:inline-flex;align-items:center;text-decoration:none">Çıkış yap</a></div></details>
+  <p class="mute small" style="text-align:center;margin:20px 0">9 ünite · 90 terim (Türkçe tanım ve hafıza tüyosuyla) · 9 makale · 45 kalıp cümle · 9 yazma görevi</p>
+  </main>`}
+function vPath(){
+  const nl=nextLesson();
+  return `<main class="wrap"><h1 style="font-size:36px;margin:calc(24px + env(safe-area-inset-top)) 0 4px">Ders yolu</h1><p class="mute">Her ünite: kelimeler (günlük temponla), okuma, gramer ve kalıplar, ünite testi. Seviye: ${lvName()} · günde ${S.daily} yeni terim.</p>${U.map((u,ui)=>{const d=[0,1,2,3].filter(l=>stepDone(ui,l)).length;
+    return `<section class="unit"><header class="uhead"><p class="kick">Ünite ${ui+1}</p><h2>${esc(u.t)}</h2><p>${esc(u.tr)} · ${d}/4 adım</p><div class="meter"><i style="width:${d*25}%"></i></div></header><div class="trail">${LN.map((n,li)=>{
+      const dn=stepDone(ui,li),cur=nl&&nl[0]===ui&&nl[1]===li,un=unlocked(ui,li),ws=wordsSeen(ui);
+      const nm=li===0?`${n} · ${ws}/${u.v.length}`:n,ds=li===0?(dn?"Tüm terimler öğrenildi":`Her derste ${S.daily} yeni terim`):LD[li];
+      return `<button class="node p${li} ${cur?"cur":dn?"":un?"":"lock"}" data-act="start" data-u="${ui}" data-l="${li}"><span class="dot">${dn?ICON.check:un?li+1:ICON.lock}</span><span><b>${esc(nm)}</b><span>${esc(ds)}${dn?" · tekrar edilebilir":""}</span></span></button>`}).join("")}</div></section>`}).join("")}</main>`}
+function vReview(){
+  const due=dueList().length,all=Object.values(S.srs),n=all.length||1;
+  const g=[["Yeni (kutu 1–2)",all.filter(c=>c.b<=2).length],["Pekişiyor (kutu 3–4)",all.filter(c=>c.b>=3&&c.b<=4).length],["Kalıcı (kutu 5–6)",all.filter(c=>c.b>=5).length]];
+  return `<main class="wrap"><h1 style="font-size:36px;margin:calc(24px + env(safe-area-inset-top)) 0 4px">Aralıklı tekrar</h1><p class="mute">Bildiğin terimler 1, 2, 4, 8, 16 ve 32 gün arayla geri gelir. Bilmediklerin ertesi gün.</p>
+  <div class="card"><h3>${due?`Bugün ${due} kart`:"Bugün vadesi gelen kart yok"}</h3><p class="mute">${all.length} terim tekrar sisteminde.</p><div class="row">${due?`<button class="btn terra" data-act="rev">Tekrara başla</button>`:""}<button class="btn ghost" data-act="prac">Hızlı pratik (9 soru)</button></div></div>
+  <div class="card bars"><p class="kick">Hafıza durumu</p>${g.map(([l,c])=>`<div><span><b>${l}</b><span>${c}</span></span><i><b style="width:${Math.round(c/n*100)}%"></b></i></div>`).join("")}</div></main>`}
+function vLib(){
+  return `<main class="wrap"><h1 style="font-size:36px;margin:calc(24px + env(safe-area-inset-top)) 0 4px">Okuma kütüphanesi</h1><p class="mute">Her ünitenin makalesi, sesli okuma, dokununca açılan terimler ve yazma görevi.</p><div class="lib">${U.map((u,ui)=>`<button class="libc" data-act="readx" data-u="${ui}"><p class="kick">Ünite ${ui+1} · ${esc(u.tr)}</p><h3>${esc(u.a.t)}</h3><p>${esc(u.a.p[0].slice(0,120))}…</p>${S.read[ui]?`<p class="tick" style="margin-top:6px">Okundu</p>`:""}</button>`).join("")}</div></main>`}
+function wordsList(f){f=(f||"").toLowerCase().trim();const ws=W.filter(w=>!f||w.en.toLowerCase().includes(f)||w.tr.toLowerCase().includes(f)||w.def.toLowerCase().includes(f));
+  return ws.length?ws.map(w=>`<li><div class="h"><button class="t" data-act="dx" data-en="${esc(w.en)}"><b>${esc(w.en)}</b><span>${esc(w.tr)}</span></button><span class="tag">Ü${w.u+1}</span>${spk(w.en,"sm")}</div><div class="d" hidden>${prHTML(w)}<p class="def">${esc(w.trd)}</p><p class="def mute">${esc(w.def)}</p>${exHTML(w)}${tipHTML(w)}${S.srs[w.en]?`<p class="tick">Tekrar listende</p>`:`<button class="btn ghost" data-act="add" data-en="${esc(w.en)}">Tekrar listeme ekle</button>`}</div></li>`).join(""):`<li class="mute" style="padding:16px 0">Sonuç yok. Başka bir kelime dene.</li>`}
+function vWords(){return `<main class="wrap"><h1 style="font-size:36px;margin:calc(24px + env(safe-area-inset-top)) 0 12px">Sözlük</h1><input type="search" id="q" placeholder="Ara: control, eşik, fraud…" aria-label="Sözlükte ara"><ul class="wl" id="wl">${wordsList("")}</ul></main>`}
+
+function openPop(en){const w=byEn[en];if(!w)return;$("#sheet").innerHTML=`<div class="term"><h2 style="font-size:28px">${esc(w.en)}</h2>${spk(w.en)}</div>${prHTML(w)}<p class="tr">${esc(w.tr)}</p><p class="def">${esc(w.trd)}</p><p class="def mute">${esc(w.def)}</p>${exHTML(w)}${tipHTML(w)}<div class="row">${S.srs[en]?`<span class="tick">Tekrar listende</span>`:`<button class="btn ghost" data-act="add" data-en="${esc(en)}">Tekrar listeme ekle</button>`}<button class="btn" data-act="popx">Kapat</button></div>`;$("#pop").hidden=false;say(w.en)}
+
+/* ===================== GAMES ===================== */
+let G=null;
+const GAMES=[["search","Kelime Avı","Harf tablosuna gizlenmiş terimleri bul. Bulmaca severlere."],
+["ana","Harf Karıştırma","Türkçe ipucundan yola çıkıp karışık harflerle terimi kur."],
+["mem","Hafıza Kartları","Kapalı kartları çevir, İngilizce terimi Türkçesiyle eşleştir."],
+["hang","Risk Isısı","Harf tahmin et; ısı kırmızıya ulaşmadan terimi bul."],
+["speed","60 Saniye","Eşleşme doğru mu yanlış mı? Süre bitmeden en çok puanı topla."]];
+const letters=w=>main(w.en).toUpperCase().replace(/[^A-Z]/g,"");
+function gameWords(){let p=W.filter(w=>S.seen[w.en]);if(p.length<10){const nl=nextLesson(),cu=nl?nl[0]:U.length-1;p=W.filter(w=>w.u<=cu);if(p.length<20)p=U[0].v.concat(U[1].v)}return p}
+function startGame(t){try{clearInterval(G&&G.tm)}catch(e){}({search:startSearch,ana:startAna,mem:startMem,hang:startHang,speed:startSpeed})[t]()}
+function endGame(key,title,tiles,xp,score,low){if(G)clearInterval(G.tm);addXP(xp);S.best=S.best||{};const nb=low?(!S.best[key]||score<S.best[key]):score>(S.best[key]||0);if(nb)S.best[key]=score;save();bar(1);
+  qb.innerHTML=`<div class="done-s"><h2>${esc(title)}</h2>${nb&&score?`<p class="tick">Yeni rekor!</p>`:""}<div class="tiles">${tiles.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join("")}<div class="tile"><b>+${xp}</b><span>XP</span></div></div></div>`;
+  foot(`<div class="row" style="justify-content:space-between"><button class="btn ghost" data-act="close">Bitir</button><button class="btn terra" data-act="game" data-g="${key}">Tekrar oyna</button></div>`);MODE="done"}
+
+/* Kelime Avı */
+function startSearch(){const N=10,dirs=S.level==="zor"?[[0,1],[1,0],[1,1],[0,-1],[-1,0],[1,-1]]:[[0,1],[1,0],[1,1]];
+  const g=Array.from({length:N},()=>Array(N).fill("")),placed=[];
+  for(const w of shuf(gameWords().filter(w=>{const l=letters(w).length;return l>=4&&l<=N}))){if(placed.length>=7)break;const s=letters(w);if(placed.some(p=>p.s===s))continue;
+    for(let t=0;t<150;t++){const [dr,dc]=pick(dirs),r0=Math.random()*N|0,c0=Math.random()*N|0,r1=r0+dr*(s.length-1),c1=c0+dc*(s.length-1);if(r1<0||r1>=N||c1<0||c1>=N)continue;
+      let fit=true;for(let i=0;i<s.length;i++){const ch=g[r0+dr*i][c0+dc*i];if(ch&&ch!==s[i]){fit=false;break}}
+      if(fit){for(let i=0;i<s.length;i++)g[r0+dr*i][c0+dc*i]=s[i];placed.push({w,s,cells:[...Array(s.length)].map((_,i)=>(r0+dr*i)*N+c0+dc*i),found:false});break}}}
+  const AB="ABCDEFGHIKLMNOPRSTUVWY";g.forEach(r=>r.forEach((c,j)=>{if(!c)r[j]=pick(AB)}));
+  G={type:"search",N,g:g.flat(),words:placed,sel:null,found:new Set(),miss:0};openOv("game");drawSearch()}
+function drawSearch(){const done=G.words.filter(x=>x.found).length;bar(done/G.words.length);
+  qb.innerHTML=`<p class="kick">Kelime Avı · ${done}/${G.words.length}</p><p class="mute small" style="margin-top:0">Kelimenin ilk harfine, sonra son harfine dokun. Yatay, dikey ve çapraz${S.level==="zor"?"; ters yönler de var":""}.</p>
+  <div class="ws" role="grid">${G.g.map((c,i)=>`<button data-act="gs" data-i="${i}" class="${G.sel===i?"s":G.found.has(i)?"f":""}">${c}</button>`).join("")}</div>
+  <div class="clues">${G.words.map(x=>`<span class="clue ${x.found?"f":""}">${S.level==="zor"&&!x.found?`${esc(x.w.tr)} (${x.s.length})`:`${esc(main(x.w.en))} · ${esc(x.w.tr)}`}</span>`).join("")}</div>`;
+  foot(`<div class="row" style="justify-content:space-between"><span class="mute">${S.level==="zor"?"İpucular Türkçe; harf sayısı parantezde.":"Bulduğun terim sesli okunur."}</span><button class="btn ghost" data-act="close">Çık</button></div>`)}
+function tapSearch(i){if(G.sel==null){G.sel=i;drawSearch();return}if(G.sel===i){G.sel=null;drawSearch();return}
+  const N=G.N,a=G.sel,r0=a/N|0,c0=a%N,r1=i/N|0,c1=i%N,dr=Math.sign(r1-r0),dc=Math.sign(c1-c0),len=Math.max(Math.abs(r1-r0),Math.abs(c1-c0))+1;G.sel=null;
+  if(!(r0===r1||c0===c1||Math.abs(r1-r0)===Math.abs(c1-c0))){G.miss++;toast("Düz bir çizgi seç.");drawSearch();return}
+  const cells=[...Array(len)].map((_,k)=>(r0+dr*k)*N+c0+dc*k),key=cells.join(),rkey=cells.slice().reverse().join();
+  const hit=G.words.find(x=>!x.found&&(x.cells.join()===key||x.cells.join()===rkey));
+  if(hit){hit.found=true;hit.cells.forEach(c=>G.found.add(c));say(main(hit.w.en));
+    if(G.words.every(x=>x.found)){endGame("search","Hepsini buldun",[[G.words.length,"terim"],[G.miss,"ıska"]],5,G.words.length);return}}
+  else{G.miss++;toast("Bu bir terim değil, tekrar dene.")}drawSearch()}
+
+/* Harf Karıştırma */
+function startAna(){const ws=shuf(gameWords().filter(w=>{const l=letters(w).length;return l>=4&&l<=16})).slice(0,6);G={type:"ana",ws,i:0,score:0,hints:0};openOv("game");anaRound()}
+function anaRound(){const w=G.ws[G.i];G.tgt=main(w.en).toUpperCase();G.chars=letters(w).split("");G.tiles=shuf(G.chars.map(c=>c));G.fill=[];G.solved=false;drawAna()}
+function drawAna(){const w=G.ws[G.i];bar(G.i/G.ws.length);let k=0;
+  const slots=[...G.tgt].map(ch=>{if(!/[A-Z]/.test(ch))return `<span class="slot gap"></span>`;const t=G.fill[k],pos=k++;return `<button class="slot" data-act="as" data-i="${pos}" ${t==null?"disabled":""}>${t==null?"":G.tiles[t]}</button>`}).join("");
+  qb.innerHTML=`<p class="kick">Harf Karıştırma · ${G.i+1}/${G.ws.length}</p><p class="qsub" style="margin-bottom:4px">${esc(w.tr)}</p><p class="mute">${esc(w.trd)}</p>
+  <div class="slots ${G.solved?"ok":""}">${slots}</div><div class="tiles2">${G.tiles.map((c,i)=>`<button class="tl" data-act="at" data-i="${i}" ${G.fill.includes(i)||G.solved?"disabled":""}>${c}</button>`).join("")}</div>`;
+  foot(G.solved?`<div class="fb"><div><strong>Doğru!</strong><p>${esc(w.en)} · ${esc(w.pr)}</p></div><div class="row">${spk(w.en)}<button class="btn" data-act="anext">Devam</button></div></div>`
+    :`<div class="row" style="justify-content:space-between"><button class="btn ghost" data-act="askip">Geç</button><button class="btn ghost" data-act="ahint">İpucu (harf aç)</button></div>`,G.solved?"ok":"")}
+function anaCheck(){if(G.fill.length<G.chars.length)return drawAna();
+  if(G.fill.map(t=>G.tiles[t]).join("")===G.chars.join("")){G.solved=true;G.score++;say(main(G.ws[G.i].en))}else toast("Henüz değil — harflere dokunarak düzelt.");drawAna()}
+function anaHint(){let p=0;while(p<G.fill.length&&G.tiles[G.fill[p]]===G.chars[p])p++;G.fill=G.fill.slice(0,p);if(p>=G.chars.length)return;
+  const t=G.tiles.findIndex((c,i)=>c===G.chars[p]&&!G.fill.includes(i));if(t>=0){G.fill.push(t);G.hints++}anaCheck()}
+function anaNext(){G.i++;if(G.i>=G.ws.length)endGame("ana","Harf Karıştırma bitti",[[`${G.score}/${G.ws.length}`,"doğru"],[G.hints,"ipucu"]],5,G.score);else anaRound()}
+
+/* Hafıza Kartları */
+function startMem(){const n=S.level==="kolay"?4:6,ws=shuf(gameWords()).slice(0,n);
+  G={type:"mem",cards:shuf(ws.flatMap((w,i)=>[{p:i,t:main(w.en),en:w.en},{p:i,t:w.tr}])),open:[],done:new Set(),moves:0,lock:false,n};openOv("game");drawMem()}
+function drawMem(){bar(G.done.size/G.cards.length);
+  qb.innerHTML=`<p class="kick">Hafıza Kartları · ${G.moves} hamle</p><p class="mute small" style="margin-top:0">İki kart çevir; İngilizce terim ile Türkçesi eşleşirse açık kalır.</p><div class="mem">${G.cards.map((c,i)=>{const o=G.open.includes(i),d=G.done.has(i);return `<button class="mc ${d?"m":o?"o":""}" data-act="mm" data-i="${i}" aria-label="${o||d?esc(c.t):"Kapalı kart"}">${o||d?`<span${c.en?' lang="en"':""}>${esc(c.t)}</span>`:"<i></i>"}</button>`}).join("")}</div>`;
+  foot(`<div class="row" style="justify-content:space-between"><span class="mute">${G.done.size/2}/${G.n} çift</span><button class="btn ghost" data-act="close">Çık</button></div>`)}
+function tapMem(i){if(G.lock||G.done.has(i)||G.open.includes(i))return;G.open.push(i);const c=G.cards[i];if(c.en)say(c.en);
+  if(G.open.length===2){G.moves++;const [a,b]=G.open;if(G.cards[a].p===G.cards[b].p){G.done.add(a);G.done.add(b);G.open=[];
+      if(G.done.size===G.cards.length){drawMem();setTimeout(()=>endGame("mem","Tüm çiftler eşleşti",[[G.moves,"hamle"],[G.n,"çift"]],5,G.moves,true),500);return}}
+    else{G.lock=true;setTimeout(()=>{if(!G||G.type!=="mem")return;G.open=[];G.lock=false;drawMem()},950)}}
+  drawMem()}
+
+/* Risk Isısı (harf tahmini) */
+function startHang(){const ws=shuf(gameWords().filter(w=>letters(w).length>=4)).slice(0,5);G={type:"hang",ws,i:0,score:0,max:S.level==="kolay"?8:S.level==="zor"?5:6};openOv("game");hangRound()}
+function hangRound(){G.guess=new Set();G.miss=0;G.over=null;drawHang()}
+function drawHang(){const w=G.ws[G.i],t=main(w.en).toUpperCase();bar(G.i/G.ws.length);
+  const shown=[...t].map(ch=>/[A-Z]/.test(ch)?(G.guess.has(ch)||G.over?ch:"_"):ch===" "?" ":ch).join(" ");
+  const rows=["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"];
+  qb.innerHTML=`<p class="kick">Risk Isısı · ${G.i+1}/${G.ws.length}</p><p class="qsub" style="margin-bottom:4px">${esc(w.tr)}</p><p class="mute">${esc(w.trd)}</p>
+  <div class="heat" aria-label="Isı ${G.miss}/${G.max}">${[...Array(G.max)].map((_,k)=>`<i style="${k<G.miss?`background:hsl(${40-k*(40/G.max)} 75% ${55-k*2}%)`:""}"></i>`).join("")}</div>
+  <p class="hw" lang="en">${shown}</p>
+  <div class="keys">${rows.map(r=>`<div>${[...r].map(k=>`<button class="key ${G.guess.has(k)?(t.includes(k)?"h":"x"):""}" data-act="hk" data-k="${k}" ${G.guess.has(k)||G.over?"disabled":""}>${k}</button>`).join("")}</div>`).join("")}</div>`;
+  foot(G.over?`<div class="fb"><div><strong>${G.over==="win"?"Buldun!":"Isı kırmızıya ulaştı"}</strong><p>${esc(w.en)} · ${esc(w.pr)}</p></div><div class="row">${spk(w.en)}<button class="btn" data-act="hnext">Devam</button></div></div>`
+    :`<div class="row" style="justify-content:space-between"><span class="mute">Kalan hak: ${G.max-G.miss}</span><button class="btn ghost" data-act="close">Çık</button></div>`,G.over==="win"?"ok":G.over?"bad":"")}
+function hangKey(k){if(!G||G.type!=="hang"||G.over||G.guess.has(k))return;const t=letters(G.ws[G.i]);G.guess.add(k);if(!t.includes(k))G.miss++;
+  if([...t].every(c=>G.guess.has(c))){G.over="win";G.score++;say(main(G.ws[G.i].en))}else if(G.miss>=G.max)G.over="lose";drawHang()}
+function hangNext(){G.i++;if(G.i>=G.ws.length)endGame("hang","Risk Isısı bitti",[[`${G.score}/${G.ws.length}`,"bulunan terim"]],5,G.score);else hangRound()}
+
+/* 60 Saniye */
+function startSpeed(){G={type:"speed",score:0,wrong:0,end:Date.now()+60000,pool:gameWords()};openOv("game");speedQ();G.tm=setInterval(speedTick,250)}
+function speedQ(){const w=pick(G.pool),truth=Math.random()<.5,tr=truth?w.tr:pick(G.pool.filter(x=>x.tr!==w.tr)).tr;G.cur={w,tr,truth};drawSpeed()}
+function drawSpeed(){const left=Math.max(0,Math.ceil((G.end-Date.now())/1000));
+  qb.innerHTML=`<p class="kick">60 Saniye · puan ${G.score}</p><p class="timer" id="tmr">${left}</p><div class="card" style="text-align:center"><p class="qsub" lang="en" style="margin:0">${esc(G.cur.w.en)}</p><p style="margin:6px 0">=</p><p class="qsub" style="margin:0;color:var(--teal)">${esc(G.cur.tr)}</p></div><div class="tf"><button class="btn" style="background:var(--bad)" data-act="sp" data-v="0">Yanlış</button><button class="btn" style="background:var(--ok)" data-act="sp" data-v="1">Doğru</button></div><p class="mute small" style="text-align:center">Klavyede: ← yanlış, → doğru</p>`;
+  foot(`<div class="row" style="justify-content:space-between"><span class="mute">Doğru ${G.score} · Hata ${G.wrong}</span><button class="btn ghost" data-act="close">Çık</button></div>`)}
+function speedTick(){if(!G||G.type!=="speed")return;const ms=G.end-Date.now();bar(1-ms/60000);const t=$("#tmr");if(t)t.textContent=Math.max(0,Math.ceil(ms/1000));
+  if(ms<=0){endGame("speed","Süre doldu",[[G.score,"doğru"],[G.wrong,"hata"]],Math.min(10,Math.floor(G.score/2)),G.score)}}
+function speedAns(v){if(!G||G.type!=="speed"||Date.now()>G.end)return;if((v===1)===G.cur.truth)G.score++;else{G.wrong++;toast(`${G.cur.w.en} = ${G.cur.w.tr}`)}speedQ()}
+
+function vGames(){S.best=S.best||{};return `<main class="wrap"><h1 style="font-size:36px;margin:calc(24px + env(safe-area-inset-top)) 0 4px">Oyunlar</h1><p class="mute">Kelimeleri oynayarak pekiştir. Oyunlar öğrendiğin terimlerden gelir; henüz azsa ilk ünitelerden seçilir. Her oyun XP kazandırır.</p>
+  <div class="lib">${GAMES.map(([k,t,d])=>`<button class="libc gcard" data-act="game" data-g="${k}"><span class="gic">${GICON[k]}</span><span><h3>${t}</h3><p>${d}</p>${S.best[k]?`<p class="tick" style="margin-top:6px">En iyi: ${S.best[k]} ${({search:"terim",ana:"doğru",mem:"hamle",hang:"terim",speed:"puan"})[k]}</p>`:""}</span></button>`).join("")}</div></main>`}
+const GICON={
+search:'<svg viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="8" fill="var(--tealband)"/><g fill="#F6F0E5" font-family="Source Sans 3,sans-serif" font-weight="700" font-size="9"><text x="10" y="17">R</text><text x="21" y="17">I</text><text x="31" y="17">S</text><text x="10" y="28">K</text><text x="21" y="28">A</text><text x="31" y="28">M</text><text x="10" y="39">E</text><text x="21" y="39">P</text><text x="31" y="39">T</text></g><rect x="7" y="9" width="32" height="11" rx="5.5" fill="none" stroke="#E3906B" stroke-width="2.2"/></svg>',
+ana:'<svg viewBox="0 0 48 48"><rect x="3" y="15" width="13" height="16" rx="3" fill="var(--card)" stroke="var(--line)" stroke-width="2" transform="rotate(-8 9 23)"/><rect x="17" y="13" width="13" height="16" rx="3" fill="#E3906B"/><rect x="31" y="16" width="13" height="16" rx="3" fill="var(--card)" stroke="var(--line)" stroke-width="2" transform="rotate(7 37 24)"/><path d="M8 40h32" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/></svg>',
+mem:'<svg viewBox="0 0 48 48"><rect x="4" y="6" width="18" height="24" rx="4" fill="var(--tealband)"/><rect x="26" y="10" width="18" height="24" rx="4" fill="var(--card)" stroke="#E3906B" stroke-width="2.2"/><path d="M30 22h10M30 27h7" stroke="var(--teal)" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="18" r="4" fill="none" stroke="#F6F0E5" stroke-width="2"/></svg>',
+hang:'<svg viewBox="0 0 48 48"><g></g><rect x="6" y="20" width="6" height="8" rx="2" fill="#E9C46A"/><rect x="13" y="20" width="6" height="8" rx="2" fill="#E5A65A"/><rect x="20" y="20" width="6" height="8" rx="2" fill="#E0874E"/><rect x="27" y="20" width="6" height="8" rx="2" fill="#C9633A"/><rect x="34" y="20" width="6" height="8" rx="2" fill="var(--lock)"/><path d="M8 36h6M18 36h6M28 36h6" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"/></svg>',
+speed:'<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="16" fill="none" stroke="var(--teal)" stroke-width="3.5"/><path d="M24 26V16" stroke="#E3906B" stroke-width="3.5" stroke-linecap="round"/><path d="M20 6h8" stroke="var(--teal)" stroke-width="3.5" stroke-linecap="round"/></svg>'};
+
+/* ===================== EVENTS ===================== */
+let resetArm=false;
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+  if(a==="popx"){if(e.target===b||b.tagName==="BUTTON")$("#pop").hidden=true;return}
+  if(a==="go"){location.hash=b.dataset.v;return}
+  if(a==="say"){e.stopPropagation();say(b.dataset.t);return}
+  if(a==="start"){const u=+b.dataset.u,l=+b.dataset.l;if(!unlocked(u,l)){toast("Önce önceki dersi tamamla.");return}start(u,l);return}
+  if(a==="prac"){start(0,0,true);return}
+  if(a==="rev"){startReview();return}
+  if(a==="readx"){openReader(+b.dataset.u);return}
+  if(a==="close"){closeOv();return}
+  if(a==="check"){check();return}
+  if(a==="next"){if(MODE==="lesson")next();else closeOv();return}
+  if(a==="opt"&&L&&!L.answered){L.sel=+b.dataset.i;qb.querySelectorAll(".opt").forEach((x,i)=>x.classList.toggle("sel",i===L.sel));setCk(true);return}
+  if(a==="tok"&&L&&!L.answered){L.built.push(+b.dataset.i);drawOrder();return}
+  if(a==="unt"&&L&&!L.answered){L.built.splice(+b.dataset.i,1);drawOrder();return}
+  if(a==="ml"&&L&&!L.answered){L.mL=+b.dataset.i;qb.querySelectorAll('[data-act="ml"]').forEach(x=>x.classList.toggle("sel",x===b));say(L.q[L.i].pairs[L.mL][0]);return}
+  if(a==="mr"&&L&&!L.answered&&L.mL!=null){const i=+b.dataset.i,q=L.q[L.i],lb=qb.querySelector(`[data-act="ml"][data-i="${L.mL}"]`);
+    if(i===L.mL){lb.classList.remove("sel");lb.classList.add("done");b.classList.add("done");L.mDone.add(i);L.mL=null;if(L.mDone.size===q.pairs.length)check()}
+    else{L.mErr++;b.classList.add("wrong");lb.classList.add("wrong");setTimeout(()=>{b.classList.remove("wrong");lb.classList.remove("wrong","sel")},450);L.mL=null}return}
+  if(a==="game"){startGame(b.dataset.g);return}
+  if(a==="gs"&&G&&G.type==="search"){tapSearch(+b.dataset.i);return}
+  if(a==="at"&&G&&G.type==="ana"&&!G.solved){G.fill.push(+b.dataset.i);anaCheck();return}
+  if(a==="as"&&G&&G.type==="ana"&&!G.solved){G.fill.splice(+b.dataset.i,1);drawAna();return}
+  if(a==="ahint"&&G){anaHint();return}
+  if(a==="askip"&&G){toast(`Cevap: ${G.ws[G.i].en}`);anaNext();return}
+  if(a==="anext"&&G){anaNext();return}
+  if(a==="mm"&&G&&G.type==="mem"){tapMem(+b.dataset.i);return}
+  if(a==="hk"){hangKey(b.dataset.k);return}
+  if(a==="hnext"&&G){hangNext();return}
+  if(a==="sp"){speedAns(+b.dataset.v);return}
+  if(a==="reveal"){reveal();return}
+  if(a==="grade"){gradeCard(+b.dataset.g);return}
+  if(a==="gl"){openPop(b.dataset.en);return}
+  if(a==="add"){learn(b.dataset.en);save();toast("Tekrar listene eklendi.");b.outerHTML=`<p class="tick">Tekrar listende</p>`;updateHero();return}
+  if(a==="dx"){const d=b.closest("li").querySelector(".d");d.hidden=!d.hidden;if(!d.hidden)say(b.dataset.en);return}
+  if(a==="wcheck"){wcheck(b.closest(".wbox"));return}
+  if(a==="wmodel"){const m=b.closest(".wbox").querySelector(".model");m.hidden=!m.hidden;return}
+  if(a==="readdone"){const u=+b.dataset.u;if(S.read[u]!==today()){S.read[u]=today();addXP(5);toast("+5 XP · okuma kaydedildi")}b.textContent="Bugün okundu ✓";return}
+  if(a==="sayall"){say(U[+b.dataset.u].a.p.join(" "),.9);return}
+  if(a==="goal"){S.goal=+b.dataset.g;save();rerenderToday();return}
+  if(a==="daily"){S.daily=+b.dataset.n;save();rerenderToday();return}
+  if(a==="level"){S.level=b.dataset.k;save();rerenderToday();return}
+  if(a==="setupdone"){S.setup=true;save();rerenderToday();toast(`Günde ${S.daily} terim · ${lvName()} seviye. Başarılar!`);return}
+  if(a==="opensettings"){const d=$("#set");if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}return}
+  if(a==="bcopy"){const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));const t=$("#bk");t.value=code;t.select();
+    try{navigator.clipboard.writeText(code).then(()=>toast("Yedek kodu kopyalandı."),()=>toast("Kod kutuya yazıldı; elle kopyala."))}catch(err){toast("Kod kutuya yazıldı; elle kopyala.")}return}
+  if(a==="brest"){const v=$("#bk").value.trim();if(!v){toast("Önce yedek kodunu yapıştır.");return}
+    try{const o=JSON.parse(decodeURIComponent(escape(atob(v))));if(typeof o!=="object"||!o.days)throw 0;S=Object.assign(fresh(),o);save();render();toast("İlerleme geri yüklendi.")}catch(err){toast("Kod okunamadı. Tamamını kopyaladığından emin ol.")}return}
+  if(a==="reset"){if(!resetArm){resetArm=true;b.textContent="Emin misin? Tekrar dokun";b.style.color="var(--bad)";setTimeout(()=>{resetArm=false;if(b.isConnected){b.textContent="İlerlemeyi sıfırla";b.style.color=""}},4000);return}
+    resetArm=false;S=fresh();save();render();toast("İlerleme sıfırlandı.");return}
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="q"){$("#wl").innerHTML=wordsList(e.target.value);return}
+  if(e.target.matches(".wbox textarea")){S.drafts[e.target.dataset.u]=e.target.value;save()}
+});
+document.addEventListener("keydown",e=>{
+  if(!MODE)return;
+  if(e.key==="Escape"){if(!$("#pop").hidden)$("#pop").hidden=true;else closeOv();return}
+  if(MODE==="lesson"&&L){
+    const inField=e.target.matches("input,textarea");
+    if(e.key==="Enter"){e.preventDefault();if(L.answered||!graded(L.q[L.i]))next();else check();return}
+    if(!inField&&/^[1-4]$/.test(e.key)&&L.q[L.i].k==="mc"&&!L.answered){const btn=qb.querySelectorAll(".opt")[+e.key-1];if(btn)btn.click()}
+  }
+  if(MODE==="review"&&R&&!e.target.matches("input,textarea")){if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!R.shown)reveal()}else if(R.shown&&/^[1-3]$/.test(e.key))gradeCard(+e.key-1)}
+  if(MODE==="done"&&e.key==="Enter")closeOv();
+  if(MODE==="game"&&G&&!e.target.matches("input,textarea")){
+    if(G.type==="hang"&&/^[a-z]$/i.test(e.key))hangKey(e.key.toUpperCase());
+    if(G.type==="speed"&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){e.preventDefault();speedAns(e.key==="ArrowRight"?1:0)}
+    if(G.type==="hang"&&G.over&&e.key==="Enter")hangNext();
+    if(G.type==="ana"&&G.solved&&e.key==="Enter")anaNext()}
+});
+window.addEventListener("hashchange",()=>{if(MODE)closeOv();else render()});
+render();
+setTimeout(()=>initSync(0),0);
+}
+</script>
+</body>
+</html>
