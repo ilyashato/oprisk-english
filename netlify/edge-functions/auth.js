@@ -64,7 +64,7 @@ export default async (request, context) => {
     if (u && same(pass, u.pass)) {
       const h = new Headers({ Location: "/" });
       h.append("Set-Cookie", ck(COOKIE, `${user}.${await token(user, u.pass)}`, MAX_AGE, true));
-      h.append("Set-Cookie", ck("oprisk_user", encodeURIComponent(JSON.stringify({ id: user, name: u.name })), MAX_AGE, false));
+      h.append("Set-Cookie", ck("oprisk_user", encodeURIComponent(JSON.stringify({ id: user, name: u.name, guest: !!u.guest })), MAX_AGE, false));
       return new Response(null, { status: 303, headers: h });
     }
     await new Promise((r) => setTimeout(r, 900)); // deneme yanılmayı yavaşlatır

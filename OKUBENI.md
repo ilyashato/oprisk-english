@@ -27,6 +27,7 @@ Not: Netlify'ın sürükle-bırak (Netlify Drop) yüklemesi edge function çalı
 - Yönetici: SITE_USER / SITE_PASS
 - Personel: SITE_USERS = "kullanici:sifre:Ad,kullanici2:sifre2:Ad2"
   Kişi eklemek/çıkarmak/şifre değiştirmek için bu değeri düzenle ve yeniden deploy et.
+- Misafir: SITE_GUEST = "kullanici:sifre" (ilerleme yalnızca cihazda kalır)
 - Her kullanıcının ilerlemesi ayrı saklanır.
 
 ## Kullanım

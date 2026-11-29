@@ -756,6 +756,7 @@ async function flush(){if(!syncPush)return;clearTimeout(syncT);syncT=null;if(syn
   syncBusy=false;if(syncAgain){syncAgain=false;flush()}}
 function adopt(d){if(d&&typeof d==="object"&&d.days&&d.ts&&(!S.ts||d.ts>S.ts)){S=Object.assign(fresh(),d);localSave();try{if(!MODE)render()}catch(e){}return true}return false}
 async function initSync(tries){
+  if(ME&&ME.guest){syncState("Misafir hesabı: ilerlemen yalnızca bu cihazda saklanır.");return}
   try{const r=await fetch("/api/progress",{cache:"no-store",credentials:"same-origin"});const ct=r.headers.get("content-type")||"";
     if(r.ok&&ct.includes("application/json")){const d=await r.json();
       syncPush=async body=>{const x=await fetch("/api/progress",{method:"PUT",headers:{"content-type":"application/json"},body,credentials:"same-origin",keepalive:body.length<60000});if(!x.ok)throw new Error("HTTP "+x.status)};

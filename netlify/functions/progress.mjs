@@ -8,6 +8,7 @@ const json = (body, status = 200) =>
 export default async (req) => {
   const me = await sessionUser(req);
   if (!me) return json({ error: "unauthorized" }, 401);
+  if (me.guest) return json({ error: "guest" }, 403); // misafir ilerlemesi yalnızca cihazda kalır
   const store = getStore({ name: "oprisk-progress", consistency: "strong" });
   const key = "user-" + (await sha(`oprisk-english|${me.id}|progress`)).slice(0, 16);
 

@@ -14,6 +14,9 @@ export function users() {
     const [u, p, n] = part.split(":").map((x) => (x || "").trim());
     if (u && p) map.set(u.toLowerCase(), { pass: p, name: n || u });
   }
+  // Misafir (keşif) hesabı: SITE_GUEST = "kullanici:sifre" — ilerleme sunucuda tutulmaz
+  const [gu, gp] = (getEnv("SITE_GUEST") || "").split(":").map((x) => (x || "").trim());
+  if (gu && gp) map.set(gu.toLowerCase(), { pass: gp, name: "Misafir", guest: true });
   return map;
 }
 export async function sha(s) {
@@ -32,5 +35,5 @@ export async function sessionUser(request) {
   if (!m) return null;
   const u = users().get(m[1]);
   if (!u) return null;
-  return same(m[2], await token(m[1], u.pass)) ? { id: m[1], name: u.name } : null;
+  return same(m[2], await token(m[1], u.pass)) ? { id: m[1], name: u.name, guest: !!u.guest } : null;
 }
