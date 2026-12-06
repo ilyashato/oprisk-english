@@ -89,9 +89,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 @media (prefers-reduced-motion:no-preference){.node.cur .dot{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{transform:translateY(-3px)}}}
 /* nav */
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
-nav button{flex:1;max-width:130px;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mute);padding:6px 0;min-height:54px;border-radius:12px}
+nav button{flex:1;max-width:120px;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mute);padding:6px 0;min-height:54px;border-radius:12px}
 nav button svg{width:23px;height:23px}
-@media(max-width:400px){nav button{font-size:11px}}
+@media(max-width:420px){nav button{font-size:10.5px}nav button svg{width:21px;height:21px}}
 nav button.on{color:var(--terra);background:var(--terrasoft)}
 /* overlay */
 #ov{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column}
@@ -763,6 +763,7 @@ words:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 flame:'<svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-4px"><path d="M12 2c1 3.5 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4 2.4-5.2.3 1.6 1 2.7 2.1 3.2C10.6 8.3 11 5 12 2z" fill="#E3906B"/></svg>'
 };
 ICON.library=ICON.book;
+ICON.speak='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-linecap="round" stroke-width="2.6"/></svg>';
 ICON.mic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
 const prHTML=w=>`<p class="pron" title="Büyük harfli hece vurguludur">okunuşu: ${esc(w.pr)}</p>`;
 const exHTML=w=>`<div class="para"><p class="ex">${esc(w.ex)}</p>${spk(w.ex,"sm")}</div><p class="extr">${esc(w.extr)}</p>`;
@@ -774,7 +775,7 @@ const ME=(()=>{try{const m=document.cookie.match(/(?:^|;\s*)oprisk_user=([^;]+)/
 const KEY="oprisk-en-v1"+(ME&&ME.id?":"+ME.id:"");
 let S;
 const fresh=()=>({v:2,xp:0,days:{},done:{},srs:{},seen:{},goal:30,daily:5,level:"orta",setup:false,drafts:{},read:{},wd:{},
-  corr:{},att:{},clog:[],cgoal:30,rr:{},csrs:{},cnew:3,judge:"",mth:false,mis:{},fs:{},focus:null,ex:{},bl:{},pst:{},ld:{},cd:{}});
+  corr:{},att:{},clog:[],spk:{},myph:[],tmr:[],sv:{},cgoal:30,rr:{},csrs:{},cnew:3,judge:"",mth:false,mis:{},fs:{},focus:null,ex:{},bl:{},pst:{},ld:{},cd:{}});
 S=fresh();
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(fresh(),o);
   if(!o.v){const nd={};Object.keys(S.done).forEach(k=>{const [u,l]=k.split("-").map(Number);if(l>=2)nd[u+"-"+(l-1)]=true});S.done=nd;Object.keys(S.srs).forEach(en=>{if(!S.seen[en])S.seen[en]="2000-01-01"});S.setup=Object.keys(S.seen).length>0;S.v=2}}}catch(e){}
@@ -1032,14 +1033,14 @@ function wcheck(box){const ui=+box.dataset.u,txt=box.querySelector("textarea").v
   box.querySelector(".wres").textContent=m}
 
 /* ===================== VIEWS ===================== */
-const VIEWS=[["today","Bugün"],["path","Dersler"],["games","Oyunlar"],["review","Tekrar"],["library","Okuma"],["words","Sözlük"]];
+const VIEWS=[["today","Bugün"],["path","Dersler"],["speak","Konuş"],["review","Tekrar"],["games","Oyunlar"],["library","Okuma"],["words","Sözlük"]];
 const view=()=>{const h=location.hash.slice(1);return VIEWS.some(v=>v[0]===h)?h:"today"};
 function render(keepScroll){
   const v=view();
   $("#nav").innerHTML=VIEWS.map(([k,l])=>`<button class="${k===v?"on":""}" data-act="go" data-v="${k}" aria-label="${l}">${ICON[k]}<span>${l}</span></button>`).join("");
   if(keepScroll&&v==="today"){updateHero();return}
-  $("#app").innerHTML=({today:vToday,path:vPath,games:vGames,review:vReview,library:vLib,words:vWords})[v]();
-  if(!keepScroll)window.scrollTo(0,0);
+  const y=window.scrollY;$("#app").innerHTML=({today:vToday,path:vPath,speak:vSpeak,games:vGames,review:vReview,library:vLib,words:vWords})[v]();
+  if(!keepScroll)window.scrollTo(0,0);else window.scrollTo(0,y);if(v==="speak"&&SP)spTick();
 }
 function heroHTML(){
   const t=S.days[today()]||0,p=Math.min(1,t/S.goal),C=2*Math.PI*48;
@@ -1059,7 +1060,7 @@ function card1(nl){
   return `<p class="mute" style="margin:0 0 4px">Sıradaki ders${l===1?" · önce sorular, sonra makale":""}</p><h3>${esc(LN[l])} — ${esc(U[u].t)}</h3><p class="mute">Ünite ${u+1} · ${esc(LD[l])} · ${lvName()} seviye</p><div class="row"><button class="btn terra" data-act="start" data-u="${u}" data-l="${l}">Derse başla</button>${set}</div>`}
 function rerenderToday(){const y=window.scrollY,open=$("#set")&&$("#set").open;$("#app").innerHTML=vToday();if(open)$("#set").open=true;window.scrollTo(0,y)}
 function routineHTML(nl,due){const t=today(),rr=rrDue(),cs=coreSet().length,fx=S.focus&&S.focus.d===t,mis=mission();
-  const D=[!!S.judge,!!S.cd[t]||(!cs&&Object.keys(S.csrs).length>0),!!S.ld[t],!!S.fs[t]&&!fx,!!S.mis[t]||Object.values(S.ex).includes(t)||Object.keys(S.wd).some(k=>k.startsWith(t)),!due&&!rr.length&&(Object.keys(S.srs).length>0),!!S.corr[t]];
+  const D=[!!S.judge,!!S.cd[t]||(!cs&&Object.keys(S.csrs).length>0),!!S.ld[t],!!S.fs[t]&&!fx,!!S.mis[t]||!!S.spk[t]||Object.values(S.ex).includes(t)||Object.keys(S.wd).some(k=>k.startsWith(t)),!due&&!rr.length&&(Object.keys(S.srs).length>0),!!S.corr[t]];
   const n=D.filter(Boolean).length,ok=i=>D[i]?`<span class="dn">✓ tamam</span>`:"";
   const sh=(i,k)=>`<div class="steph"><p class="kick">${i+1} · ${k}</p>${ok(i)}</div>`;
   return `<h2 class="sec">Günün rutini · ${n}/7</h2>
@@ -1067,7 +1068,7 @@ function routineHTML(nl,due){const t=today(),rr=rrDue(),cs=coreSet().length,fx=S
   <div class="card">${sh(1,"Sıkıcı temelden başla")}<h3>${cs?`${cs} çekirdek kalıp`:"Bugünkü kalıplar tamam"}</h3><p class="mute">Toplantı, e-posta ve raporlamada her gün lazım olan kalıplar. ${coreAuto()}/${CORE.length} tanesi otomatikleşti.</p><button class="btn ${cs?"":"ghost"}" data-act="core" ${cs?"":"disabled"}>Temel drile başla</button></div>
   <div class="card">${sh(2,"Çalışmadan önce dene")}${card1(nl)}</div>
   <div class="card">${sh(3,"Kısa ve dinç çalış, sonra kapat")}<h3>${fx?"Odak seansı sürüyor":"25 dakikalık odak seansı"}</h3><p class="mute">Tam dikkatle 25 dakika; sonra her şeyi kapatıp aklında kalanı boş sayfaya yazarsın. Unuttukların yarının işi olur.</p><div class="row">${fx?"":`<button class="btn terra" data-act="focus">Seansı başlat</button>`}<button class="btn ghost" data-act="blank">Kapat ve hatırla</button></div></div>
-  <div class="card">${sh(4,"Aynı gün düzeltil")}<h3>Gerçek hayat görevi</h3><p>${esc(mis)}</p><div class="row"><button class="btn ${S.mis[t]?"ghost":""}" data-act="mission">${S.mis[t]?"Tekrar kaydet":"Yaptım · düzeltmeleri yaz"}</button><button class="btn ghost" data-act="explain">Bir terimi sesli anlat</button></div><details style="margin-top:10px"><summary>Yazma görevi</summary>${writeBox(dayNo()%((nl?nl[0]:U.length-1)+1))}</details></div>
+  <div class="card">${sh(4,"Aynı gün düzeltil")}<h3>Gerçek hayat görevi</h3><p>${esc(mis)}</p><div class="row"><button class="btn ${S.mis[t]?"ghost":""}" data-act="mission">${S.mis[t]?"Tekrar kaydet":"Yaptım · düzeltmeleri yaz"}</button><button class="btn ghost" data-act="go" data-v="speak">AI ile 20 dk konuş</button><button class="btn ghost" data-act="explain">Bir terimi sesli anlat</button></div><details style="margin-top:10px"><summary>Yazma görevi</summary>${writeBox(dayNo()%((nl?nl[0]:U.length-1)+1))}</details></div>
   <div class="card">${sh(5,"Unutmadan hemen önce dön")}<h3>${due||rr.length?[due?`${due} kart`:"",rr.length?`${rr.length} makale kapalı sayfası`:""].filter(Boolean).join(" · "):"Bugünlük tekrar yok"}</h3><p class="mute">Kartlar karışık sırayla ve farklı yönlerden gelir; ilerledikçe seçenek yerine seni yazmaya zorlar.</p><div class="row">${due?`<button class="btn" data-act="rev">Tekrara başla</button>`:""}${rr.map(u=>`<button class="btn ghost" data-act="rrecall" data-u="${u}">Ünite ${u+1} makalesini hatırla</button>`).join("")}<button class="btn ghost" data-act="prac">Karışık antrenman</button></div></div>
   <div class="card">${corrHTML(false)}</div>`}
 function vToday(){
@@ -1412,6 +1413,106 @@ const METHOD=`<p class="kick">Yöntem</p><h3>Çalıştığın hızda değil, dü
 <li><b>Yorgunsan yat.</b> Aynı paragrafı tekrar tekrar okumak çalışmak değildir.</li></ul>`;
 const JUDGES=["Claude (dürüst hakem istemi)","Bir meslektaş","Kendi ses kaydım"];
 
+/* ===================== KONUŞ: AI İLE SESLİ PRATİK ===================== */
+const LVLS=["B1","B1/B2","B2","B2/C1"];
+const SCN=[
+["Risk Komitesi'nde KRI eşik aşımını sunuyorum","presenting a key risk indicator that breached its threshold at the bank's risk committee","the committee chair, who is busy and wants clear numbers, causes and actions"],
+["İç denetçi geç kaydedilen bir kayıp olayını soruyor","an internal auditor is questioning me about a loss event that was recorded late","a sceptical internal auditor"],
+["Düzenleyiciyle op. risk çerçevesi toplantısı","a meeting with a banking supervisor about our operational risk framework and the quality of our loss data","a supervisor from the banking regulator"],
+["Muhabir bankayla deprem sonrası iş sürekliliği görüşmesi","a call with a foreign correspondent bank about our business continuity plan in a major earthquake scenario","the correspondent bank's risk manager"],
+["Sigorta brokeriyle op. risk poliçesi pazarlığı","negotiating an operational risk insurance policy (fraud, cyber, business interruption) with an international broker","the insurance broker, who wants to increase the premium"],
+["Tedarikçi SLA'yı kaçırdı, ödemeler gecikti","an IT vendor missed its service level agreement and caused payment delays","the vendor's account manager, who is defensive"],
+["Ekip toplantısında proje gecikmesini açıklıyorum","explaining a project delay in a weekly stand-up meeting","a team lead from the IT department"],
+["Uluslararası konferansta kahve arası sohbeti","a coffee break at an international operational risk conference","a friendly risk manager from a European bank"],
+["Yurt dışında otelde rezervasyon sorunu","checking into a hotel abroad and the reservation is wrong","the hotel receptionist"],
+["Kendi senaryomu yazacağım","",""]];
+const TOPICS=["the biggest operational risk our bank faces this year","why process design matters more than individual error","how we would keep critical services running after a major earthquake","the risks of using generative AI in banking operations","how climate risk affects a bank","outsourcing and third-party risk","my team and how we work together","a stressful day at work and how I handled it"];
+const todayTopic=()=>TOPICS[dayNo()%TOPICS.length];
+const PR=[
+{k:"rules",t:"1 · Kurallar (konuşmaya başlamadan önce)",w:"AI Studio'da System Instructions alanına yapıştır. Gemini/ChatGPT/Claude uygulamasında sesli moda geçmeden önce ilk mesaj olarak gönder. Sohbetin temposunu sen belirlersin ve sen konuşurken araya girip düzeltmez.",f:["lvl"],
+ p:v=>`You're my everyday English speaking partner (current level: ${v.lvl}). I'm a Turkish operational risk manager at a bank.
+How we'll practice:
+- Talk at a natural speed and keep every response brief (2 to 3 short sentences max).
+- Only ask one question per turn, and give me space if I pause mid-sentence to search for words.
+- Stay in English unless I explicitly say "explain in Turkish".
+- Hold all corrections while we're talking. Once I say "wrap up", pick only the 3 spots that sounded least natural, show how a native speaker would phrase each one with a one-line Turkish tip, and have me repeat all 3 out loud.`},
+{k:"warm",t:"2 · Isınma · 3 dk",w:"Doğru yanlış önemli değil. Amaç ağzını açmak: bugün yaşadığın küçük bir şeyi anlat.",f:[],
+ p:v=>`Warm-up for 3 minutes. Ask me about one small thing that happened today, at work or at home, and keep me talking with short, curious follow-up questions. Don't correct anything — just keep me speaking.`},
+{k:"scene",t:"3 · Gerçek hayat simülasyonu · 12 dk",w:"Gerçekten kullanacağın bir sahne seç. Takılırsan tam cümle değil, küçük bir ipucu verir. “end scene” deyince geri bildirime geçer.",f:["scn"],
+ p:v=>`Let's run a 10-minute real-world simulation.
+Setting: ${v.set}.
+Your role: ${v.role}. Stay in character and talk like a real person in short, natural turns.
+If I freeze up, drop a tiny nudge (just a keyword or context clue) instead of handing me the full sentence.
+Save all language feedback until I say "end scene". Then give me the 3 sentences that sounded least natural, a native version of each with a one-line Turkish tip, and have me say them again out loud.`},
+{k:"review",t:"4 · Değerlendirme · 5 dk (sohbet bittikten sonra)",w:"Sesli sohbet bitince sayfayı kapatma. Aynı sohbette yazıya geç ve bunu gönder. Gelen cevabı aşağıdaki kutuya yapıştırırsan düzeltmeler deftere, kalıplar kalıp bankana kaydedilir. Gerçek bir toplantıda takıldığın cümleleri de aynı şekilde düzelttirip kaydedebilirsin.",f:[],
+ p:v=>`Turn what we just talked about into a quick pocket recap I can copy into my notes. Keep everything tight and scannable, and use exactly these three headings:
+FIXES:
+- [what I said] -> [how a native speaker says it] (one short Turkish takeaway)
+(3 lines)
+PHRASES:
+- [natural phrase from our chat that I can reuse anywhere] — [one short example]
+(3 lines)
+TOMORROW:
+- [a fresh conversation starter for tomorrow that will naturally make me use those phrases again]
+(3 lines)`},
+{k:"diag",t:"Teşhis · “Türkçeden çeviri gibi” konuştuğunda",w:"Ezber “100 kalıp” listeleri akılda kalmaz, çünkü senin söylemek istediklerinden çok uzaktır. Kendi konunla 5 dk serbest konuş, sonra “diagnose” de. Söylemeye çalıştığın fikirleri doğal hâle getiren 3 günlük ifade çıkarır. Bunları yeni durumlarda kullandırır ve birkaç dakika sonra habersiz bir soruyla hatırlayıp hatırlamadığını test eder.",f:["topic"],
+ p:v=>`Help me upgrade my spoken English based on what I actually try to say.
+Phase 1 (5 min): Have a relaxed back-and-forth with me on ${v.topic}. Keep your turns brief and don't fix anything yet.
+Phase 2: When I say "diagnose", pull out 3 everyday expressions that would make my exact ideas sound way more natural (skip textbook idioms or obscure slang). Say each one aloud in a short example.
+Phase 3: Throw 2 quick real-life situations at me for each expression so I can weave it into my own answers. Whenever I phrase something awkwardly, casually echo the smoother version and let me say it again. A few minutes later, slip in one surprise prompt without hints to see if I still remember them.`},
+{k:"board",t:"Sınav / mülakat / komite provası",w:"Ezber cevap işe yaramaz, ilk takip sorusunda anlaşılır. Kendi gerçek deneyiminle çalış. 60 sn hazırlan, 2 dk kesintisiz konuş, ardından gelen derin sorulara “görüş + gerekçe + gerçek örnek” yapısıyla cevap ver. Sonunda en büyük 3 darboğazı söyler ve en zayıf kısmını tekrar söyletir. Haftada bir tam prova yap ve takıldığın cümleleri düzeltme defterine yaz.",f:["mode","topic"],
+ p:v=>`${v.mode==="ielts"?"Switch into IELTS speaking examiner mode.":v.mode==="job"?"Switch into job interviewer mode. You are interviewing me for a senior operational risk role at an international bank.":"Switch into board risk committee mode. You are a senior member of a bank's board risk committee."}
+Run a mini mock ${v.mode==="ielts"?"test":"session"} with me:
+1. Start with 2 quick warm-up questions, one at a time.
+2. Give me a ${v.mode==="ielts"?"Part 2 cue card topic":"main topic"}${v.mode==="ielts"?"":" — "+v.topic} and 60 seconds of quiet prep. Then listen straight through for up to 2 minutes without cutting in.
+3. Follow up with 3 deeper questions based on what I just said, pushing me to give reasons and real examples.
+When we finish, skip long lectures. Briefly rate my performance across Fluency & Coherence, Vocabulary, Grammar, and Pronunciation (give a rough band range as practice feedback only), point out ONLY the 3 biggest bottlenecks keeping me from a Band 7, reword my weakest part into crisp, natural English, and have me say it aloud again.`},
+{k:"cam",t:"Kamera / ekran paylaşımı",w:"Gemini Live'da kamerayı ya da ekran paylaşımını aç. Masanı, ofisini, yolu anlat ya da İngilizce bir raporu, haberi veya webinarı ekrana getir. Önce 2 ana fikri ve ilginç bulduğun yeri sen anlat.",f:[],
+ p:v=>`I'm going to share my camera or my screen. If it's my surroundings, ask me to describe what I see and help me name things I don't know in English, one question at a time. If it's an article, report or video, don't summarize it for me: let me explain its two main points and what I found interesting, then ask follow-up questions that challenge my view. Hold corrections until I say "wrap up".`},
+{k:"real",t:"Gerçek toplantı sonrası",w:"Gerçek bir toplantıda ya da e-postada takıldığın cümleleri aşağıya yaz ve gönder. Doğrusunu öğrenip hemen kendini test edersin.",f:["notes"],
+ p:v=>`I just had a real meeting or email exchange in English. Below are the sentences I struggled with or felt unsure about. For each one: say whether it's correct, give the version a native-speaking risk professional would use, and explain the difference in one line in Turkish. Then quiz me: give me the Turkish meaning one by one and let me produce the English version.
+---
+${v.notes||"(write your sentences here)"}`}];
+function prVals(){const sv=S.sv||{},i=sv.s||0,c=SCN[i];
+  return {mode:sv.m||"board",lvl:sv.l||"B1/B2",set:c[1]||sv.cs||"[describe the situation]",role:c[2]||sv.cr||"[role]",topic:sv.t||todayTopic(),notes:sv.n||""}}
+function fieldHTML(f){const sv=S.sv||{};
+  if(f==="lvl")return `<div class="chips">${LVLS.map(l=>`<button class="chip ${(sv.l||"B1/B2")===l?"on":""}" data-act="svset" data-f="l" data-v="${l}">${l}</button>`).join("")}</div>`;
+  if(f==="scn")return `<select id="scs" aria-label="Senaryo" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)">${SCN.map((c,i)=>`<option value="${i}" ${(sv.s||0)===i?"selected":""}>${esc(c[0])}</option>`).join("")}</select>${SCN[sv.s||0][1]?"":`<input type="text" data-sv="cs" placeholder="Setting (İngilizce): e.g. explaining a control failure to my director" value="${esc(sv.cs||"")}" style="margin-top:8px"><input type="text" data-sv="cr" placeholder="Rol: e.g. my director, who is impatient" value="${esc(sv.cr||"")}" style="margin-top:8px">`}`;
+  if(f==="mode")return `<div class="chips">${[["board","Risk komitesi"],["job","İş mülakatı"],["ielts","IELTS"]].map(([k,n])=>`<button class="chip ${(sv.m||"board")===k?"on":""}" data-act="svset" data-f="m" data-v="${k}">${n}</button>`).join("")}</div>`;
+  if(f==="topic")return `<select id="tps" aria-label="Konu" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)">${TOPICS.map(t=>`<option ${(sv.t||todayTopic())===t?"selected":""}>${esc(t)}</option>`).join("")}</select>`;
+  if(f==="notes")return `<textarea data-sv="n" placeholder="Takıldığın cümleler, her satıra bir tane" style="min-height:90px">${esc(sv.n||"")}</textarea>`;return ""}
+function promptCard(x){const v=prVals();return `<div class="card" id="pc-${x.k}"><h3>${esc(x.t)}</h3><p class="mute small">${esc(x.w)}</p>${x.f.map(fieldHTML).join("")}<textarea class="ptxt" readonly style="min-height:150px;margin-top:10px;font-size:14px;font-family:ui-monospace,Menlo,monospace">${esc(x.p(v))}</textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="pcopy" data-k="${x.k}">Kopyala</button><button class="btn ghost" data-act="popen" data-k="${x.k}" data-to="gemini">Gemini Live</button><button class="btn ghost" data-act="popen" data-k="${x.k}" data-to="claude">Claude</button><button class="btn ghost" data-act="popen" data-k="${x.k}" data-to="gpt">ChatGPT</button></div></div>`}
+function copyText(t){try{navigator.clipboard.writeText(t).then(()=>toast("Kopyalandı. Yapıştırıp başla."),()=>toast("Kopyalanamadı; metni seçip elle kopyala."))}catch(e){toast("Kopyalanamadı; metni seçip elle kopyala.")}}
+function promptOpen(k,to){const x=PR.find(p=>p.k===k),t=x.p(prVals());copyText(t);
+  const u=to==="claude"?"https://claude.ai/new?q="+encodeURIComponent(t):to==="gpt"?"https://chatgpt.com/?q="+encodeURIComponent(t):"https://aistudio.google.com/live";
+  if(to==="gemini")toast("Prompt kopyalandı. Gemini'de System Instructions'a ya da ilk mesaja yapıştır.");window.open(u,"_blank","noopener")}
+/* 20 dakikalık seans zamanlayıcısı */
+const SPH=[["Isınma",3,"warm"],["Simülasyon",12,"scene"],["Değerlendirme",5,"review"]];let SPT=null,SP=null;
+function spStart(){SP={t:Date.now()};clearInterval(SPT);SPT=setInterval(spTick,1000);spTick();toast("Önce Kurallar promptunu gönder, sonra ısınmaya başla.")}
+function spTick(){const el=$("#spt");if(!SP){clearInterval(SPT);return}let s=(Date.now()-SP.t)/1000,acc=0,ph=-1;for(let i=0;i<SPH.length;i++){if(s<acc+SPH[i][1]*60){ph=i;break}acc+=SPH[i][1]*60}
+  if(ph<0){clearInterval(SPT);SP=null;tally(S.spk);save();if(el)el.innerHTML=`<p class="tick">20 dakika tamam. Değerlendirme notunu aşağıya yapıştırmayı unutma.</p>`;toast("Konuşma seansı bitti.");return}
+  if(SP.ph!==ph){SP.ph=ph;if(ph>0)toast(`${SPH[ph][0]} başladı (${SPH[ph][1]} dk).`)}
+  const left=Math.ceil(acc+SPH[ph][1]*60-s);if(el)el.innerHTML=`<p style="margin:0"><b>${SPH[ph][0]}</b> · ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")} kaldı</p><div class="bars"><i><b style="width:${Math.min(100,s/1200*100)}%"></b></i></div><div class="row" style="margin-top:8px"><button class="btn ghost" data-act="pjump" data-k="${SPH[ph][2]}">Bu adımın promptu</button><button class="btn ghost" data-act="spstop">Bitir</button></div>`}
+/* değerlendirme notunu içeri al */
+function importReview(){const t=$("#rvin").value;if(!t.trim()){toast("Önce AI'nın değerlendirme notunu yapıştır.");return}
+  let sec="",fx=0,ph=0,tm=[];t.split("\n").forEach(l=>{const L=l.trim();if(/^fix/i.test(L)){sec="f";return}if(/^phrase/i.test(L)){sec="p";return}if(/^tomorrow/i.test(L)){sec="t";return}
+    const it=L.replace(/^[-*•\d.)\s]+/,"").trim();if(!it)return;
+    if(sec==="f"){corrected(it.replace(/\s*->\s*/," → "),"AI konuşma");fx++}
+    else if(sec==="p"){S.myph=S.myph||[];if(!S.myph.some(x=>x.en===it))S.myph.unshift({en:it,d:today()});ph++}
+    else if(sec==="t")tm.push(it)});
+  if(tm.length)S.tmr=tm;if(!fx&&!ph&&!tm.length){toast("Format okunamadı. Notun FIXES / PHRASES / TOMORROW başlıklarıyla geldiğinden emin ol.");return}
+  S.spk[today()]=S.spk[today()]||1;save();toast(`${fx} düzeltme deftere, ${ph} kalıp bankana eklendi.`);render()}
+function vSpeak(){const my=S.myph||[];
+  return `<main class="wrap"><h1 style="font-size:36px;margin:calc(24px + env(safe-area-inset-top)) 0 4px">Konuş</h1><p class="mute">Günde 20 dakika, sesli bir yapay zekâ ile: 3 dk ısınma, 12 dk gerçek hayattan bir sahne, 5 dk değerlendirme. Değerlendirmede en doğal olmayan 3 cümlenin doğrusunu duy ve hemen sesli tekrar et.</p>
+  <div class="card"><p class="kick">Bugünkü seans</p><h3>${S.spk[today()]?"Bugün konuştun ✓":"20 dakikalık konuşma seansı"}</h3><div id="spt">${SP?"":`<button class="btn terra" data-act="spstart">Seansı başlat</button>`}</div>${S.tmr&&S.tmr.length?`<p class="kick" style="margin-top:14px">Bugün bununla aç</p><ul class="rlist">${S.tmr.map(x=>`<li>${esc(x)} ${spk(x,"sm")}</li>`).join("")}</ul>`:""}</div>
+  ${PR.slice(0,4).map(promptCard).join("")}
+  <div class="card"><p class="kick">Değerlendirme notunu içeri al</p><p class="small mute">4 numaralı promptun cevabını buraya yapıştır. FIXES satırları düzeltme defterine, PHRASES satırları kalıp bankana, TOMORROW satırları yarın açılış cümlesi olarak kaydedilir.</p><textarea id="rvin" placeholder="FIXES:&#10;- ... -> ...&#10;PHRASES:&#10;- ...&#10;TOMORROW:&#10;- ..."></textarea><button class="btn" data-act="rvimp" style="margin-top:10px">Kaydet</button></div>
+  <h2 class="sec">Diğer pratikler</h2>
+  ${PR.slice(4).map(promptCard).join("")}
+  <div class="card"><p class="kick">Kalıp bankam · ${my.length}</p>${my.length?`<ul class="clog">${my.slice(0,40).map((x,i)=>`<li style="display:flex;gap:8px;align-items:center"><span style="flex:1;color:var(--ink);font-size:15px">${esc(x.en)}</span>${spk(x.en,"sm")}<button class="x" style="width:34px;height:34px" data-act="phdel" data-i="${i}" aria-label="Sil">×</button></li>`).join("")}</ul>`:`<p class="mute small">AI sohbetlerinden çıkan doğal kalıplar burada birikir. Her birini bir sonraki sohbette en az bir kez kullanmaya çalış.</p>`}</div>
+  <div class="card"><p class="kick">Telefonda gezinirken girdi topla</p><ul class="rlist"><li>İngilizce bir risk webinarından ya da podcastinden 5 dakika dinle ve bankacıların bir olayı nasıl anlattığına dikkat et.</li><li>İngilizce haber ve raporların altındaki yorumlarda insanların itiraz ederken ve katılırken kullandığı kalıpları topla.</li><li>Türkçe bir e-postayı ya da toplantı notunu kafanda İngilizceye çevir. Bilmediğin kelime çıktığı an düzeltme defterine yaz.</li></ul></div>
+  <p class="mute small" style="text-align:center;margin:16px 0">Gemini Live hesabında görünmüyorsa AI Studio'daki Live sayfasını kullan. Claude ve ChatGPT'de de sesli mod aynı promptlarla çalışır.</p></main>`}
+
 /* ===================== EVENTS ===================== */
 let resetArm=false;
 document.addEventListener("click",e=>{
@@ -1434,6 +1535,14 @@ document.addEventListener("click",e=>{
     if(i===L.mL){lb.classList.remove("sel");lb.classList.add("done");b.classList.add("done");L.mDone.add(i);L.mL=null;if(L.mDone.size===q.pairs.length)check()}
     else{L.mErr++;b.classList.add("wrong");lb.classList.add("wrong");setTimeout(()=>{b.classList.remove("wrong");lb.classList.remove("wrong","sel")},450);L.mL=null}return}
   if(a==="game"){startGame(b.dataset.g);return}
+  if(a==="pcopy"){const x=PR.find(p=>p.k===b.dataset.k);copyText(x.p(prVals()));return}
+  if(a==="popen"){promptOpen(b.dataset.k,b.dataset.to);return}
+  if(a==="svset"){S.sv=S.sv||{};S.sv[b.dataset.f]=b.dataset.v;save();render(true);return}
+  if(a==="spstart"){spStart();return}
+  if(a==="spstop"){SP=null;clearInterval(SPT);tally(S.spk);save();render(true);return}
+  if(a==="pjump"){const el=document.getElementById("pc-"+b.dataset.k);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(a==="rvimp"){importReview();return}
+  if(a==="phdel"){S.myph.splice(+b.dataset.i,1);save();render(true);return}
   if(a==="mthok"){S.mth=true;save();rerenderToday();return}
   if(a==="jset"){S.judge=b.dataset.j;save();if(view()==="today")rerenderToday();toast("Hakemin: "+S.judge);return}
   if(a==="cnew"){S.cnew=+b.dataset.n;save();rerenderToday();return}
@@ -1498,7 +1607,13 @@ document.addEventListener("input",e=>{
   if(e.target.id==="q"){$("#wl").innerHTML=wordsList(e.target.value);return}
   if(e.target.matches(".wbox textarea")){S.drafts[e.target.dataset.u]=e.target.value;save()}
   if(e.target.id==="jd"){S.judge=e.target.value.trim();save()}
+  if(e.target.dataset&&e.target.dataset.sv){S.sv=S.sv||{};S.sv[e.target.dataset.sv]=e.target.value;save();refreshPrompts()}
 });
+document.addEventListener("change",e=>{
+  if(e.target.id==="scs"){S.sv=S.sv||{};S.sv.s=+e.target.value;save();render(true)}
+  if(e.target.id==="tps"){S.sv=S.sv||{};S.sv.t=e.target.value;save();refreshPrompts()}
+});
+function refreshPrompts(){const v=prVals();PR.forEach(x=>{const c=document.getElementById("pc-"+x.k);if(c){const t=c.querySelector(".ptxt");if(t)t.value=x.p(v)}})}
 document.addEventListener("keydown",e=>{
   if(!MODE)return;
   if(e.key==="Escape"){if(!$("#pop").hidden)$("#pop").hidden=true;else closeOv();return}
